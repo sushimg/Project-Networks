@@ -1,0 +1,40 @@
+# The steps of `python -m tools check` and `python -m tools test`.
+
+# Folder names the Markdown checks skip, beside the usual tool folders.
+exclude = []
+
+[[step]]
+name = "tools-tests"
+command = ["python", "-m", "unittest", "discover", "-s", "tools/tests", "-t", "."]
+requires = "tools/tests"
+
+[[step]]
+name = "layering"
+command = ["python", "-m", "tools.checking.layering"]
+requires = "source"
+
+[[step]]
+name = "headers"
+command = ["python", "-m", "tools.checking.headers"]
+requires = "source"
+
+[[step]]
+name = "ruff-format"
+command = ["python", "-m", "ruff", "format", "--check", ".", "--extend-exclude", "tools,skills"]
+requires = "pyproject.toml"
+
+[[step]]
+name = "ruff-lint"
+command = ["python", "-m", "ruff", "check", ".", "--extend-exclude", "tools,skills"]
+requires = "pyproject.toml"
+
+[[step]]
+name = "mypy"
+command = ["python", "-m", "mypy"]
+requires = "pyproject.toml"
+
+[[step]]
+name = "pytest"
+command = ["python", "-m", "pytest", "-q", "tests"]
+requires = "tests"
+test = true

@@ -1,0 +1,87 @@
+# Players and views: machine, console, timeline
+
+**Status:** Open — contracts built, area not started
+**About:** The human and machine players, the text screen, the log and the packet flow graph.
+**Modules:** source/tcpgame/players, source/tcpgame/console, source/tcpgame/timeline
+**Owner:** unclaimed
+
+## Problem
+
+A person types packets or ERROR, a machine plays the other side in auto mode, and both screens and
+a timeline graph show the match without revealing whether a packet is valid. Auto mode and the
+graph are mandatory, and the slides give the graph 20 points.
+
+## Decision
+
+Both players implement `Player`, so the session cannot tell them apart. The machine holds no game
+memory: it derives everything from the public history through `ConnectionAnalyzer` and
+`PacketValidator`, with an injected `random.Random`. Views implement `MatchObserver` and learn
+only what the referee announced. The graph uses Matplotlib, the one third-party package.
+
+## Design
+
+### Machine player
+
+**Detecting.** Find the first entry of the history that has a violation against the entries before
+it. If it is the peer's, declare ERROR. If it is the machine's own and the peer has replied since,
+declare ERROR. This catches every impossible packet, as the demo requires.
+
+**Building a packet** from `SendConstraints`: `seq = next_seq`; `ack` = the highest of
+`ack_choices`; `rwnd` random from `max(min_rwnd(ack), 50)` to at least that value and at most 100 where
+possible; `length` random from 1 to `min(max_length, 20)`.
+
+**Pretending** (probability 0.15, off with `--no-pretend`): repeat the previous ack when there is
+something newer to acknowledge.
+
+**Traps** (probability 0.15, off with `--no-traps`): change exactly one field to a value the
+constraints forbid, so the trap is certainly impossible.
+
+When the machine is in `may_act` but not `obliged`, it only declares ERROR or stays silent.
+
+### Console
+
+- `HumanPlayer` accepts `seq ack rwnd length`, `error` or `quit`. A bad line is explained and
+  asked again. `input()` cannot be cancelled, so one reader thread lives for the whole program and
+  lines typed while no move is requested are discarded.
+- The screen shows the last packets, the score, who must move, the time limit and, after a ruling,
+  what happened. It never shows validity earlier, not even for the player's own packet.
+- A second observer writes a log file under `out/` for the report.
+
+### Timeline graph
+
+Like the segment diagrams of the lecture: two vertical lines, time downwards, one slanted arrow
+per event.
+
+- Label: number, `seq`, `ack`, `rwnd`, `len`. ERROR and timeout have their own marks.
+- Retransmissions and duplicate acks are highlighted.
+- When a ruling cancels packets, their arrows turn dashed and grey, and the ruling and new score
+  are written at that point.
+- Saved as PNG after every record; `--show-graph` opens a window that updates during the match.
+- Long matches stay readable: the figure grows with the number of events.
+
+Separate the layout (records to a list of arrows and notes, tested without Matplotlib) from the
+drawing.
+
+### Done when
+
+- With a fixed seed the machine's moves are reproducible, and with both switches off every move
+  passes the validator over 1,000 turns.
+- Every trap fails the validator.
+- The console parser has a table test of good and bad lines.
+- The graph of `K_LECTURE_EXAMPLE` is readable and shows the retransmission.
+
+### Your report section
+
+"Auto Mode", and the graph and log of the sample run.
+
+## Phases
+
+| Id | Phase | State |
+| --- | --- | --- |
+| V1 | Machine player | planned |
+| V2 | Human player, screen and log | planned |
+| V3 | Timeline graph and live window | planned |
+
+## Open questions
+
+- The live window and the main thread: see the open question in `SESSION`.

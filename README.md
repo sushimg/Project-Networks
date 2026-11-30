@@ -1,0 +1,92 @@
+# Project Networks: TCP Game
+
+[![check](https://github.com/sushimg/Project-Networks/actions/workflows/check.yml/badge.svg)](https://github.com/sushimg/Project-Networks/actions/workflows/check.yml)
+[![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+
+A turn-based game over a simplified TCP-like protocol, built by five students as the term project
+of a Computer Networks course.
+
+## The game
+
+Two programs, a server and a client, take turns sending packets of four values: `seq`, `ack`,
+`rwnd` and `length`. Every packet must be possible in TCP, given the packets before it. A player
+may send an impossible one as a trap; the other side scores by answering `ERROR`.
+
+```mermaid
+sequenceDiagram
+    participant A as Client
+    participant B as Server
+    A->>B: seq=0 ack=0 rwnd=100 len=10
+    B->>A: seq=0 ack=10 rwnd=100 len=20
+    A->>B: seq=10 ack=20 rwnd=50 len=10
+    Note over A,B: Impossible: A received 20 bytes, so its window cannot drop below 80
+    B-->>A: ERROR
+    Note over A,B: Server +1, the third packet is cancelled
+    A->>B: seq=10 ack=20 rwnd=80 len=10
+```
+
+Lost data is resent with Go-Back-N after three duplicate acks; there is no retransmission timer.
+A player plays another player or the machine, and the match is drawn as a packet timeline. The
+full rules are in the course's assignment, which is not part of this repository.
+
+## Build
+
+Needs Python 3.12 or newer.
+
+```
+python -m venv .venv
+.venv\Scripts\activate            # Windows
+source .venv/bin/activate         # Linux, macOS
+pip install -e ".[dev]"
+git config core.hooksPath tools/hooks   # once per clone
+python -m tools check             # format, lint, types, tests, layering
+```
+
+## Joining the work
+
+Write your name on the `**Owner:**` line of an `unclaimed` topic, one per person. Open work is in
+the [backlog](docs/BACKLOG.md).
+
+| Topic | You build | Demo cases |
+| --- | --- | --- |
+| [PROTOCOL](docs/design/PROTOCOL/README.md) | Which packets are possible, Go-Back-N, the window | 1, 2, 3 |
+| [GAME_RULES](docs/design/GAME_RULES/README.md) | Turns, `ERROR`, scoring, `rwnd = 0` | 4, 5, 6 |
+| [SESSION](docs/design/SESSION/README.md) | Sockets, messages, ordering, timer, command line | all |
+| [PLAYERS_AND_VIEWS](docs/design/PLAYERS_AND_VIEWS/README.md) | Machine player, console, timeline graph | auto mode, graph |
+| [INTEGRATION](docs/design/INTEGRATION/README.md) | Review, end to end tests, submission (reviewer) | all |
+
+Each design says what to build and how it must behave. The plan is yours: write it in
+`docs/agent/<YYYY_MM_DD>_<TOPIC>/PLAN.md` and open a pull request before the first code.
+
+## How it fits together
+
+```
+app                                         composes everything
+session  net  console  players  timeline    adapters, independent of each other
+ports                                       PeerLink, Player, MatchObserver, Clock
+game                                        events, state, Referee
+protocol                                    packets, history, validity
+```
+
+Dependencies point downwards only, and the check command enforces it. The server orders the
+events and both programs apply them to the same referee, so their scores match. Details are in
+the [architecture](docs/architecture/ARCHITECTURE.md).
+
+## Status
+
+The interfaces, test doubles, tools and designs are in place. **The game is not playable yet:**
+the rules, the network and the players are open work, listed in the
+[backlog](docs/BACKLOG.md).
+
+## Documentation
+
+Start at [docs/README.md](docs/README.md). Contributors read
+[CONTRIBUTING](docs/CONTRIBUTING.md); coding agents read [AGENTS.md](AGENTS.md).
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
+
+The working rules under `skills/` come from
+[SushiSkills](https://github.com/SushiSystems/SushiSkills) by Mustafa Garip and Sushi Systems,
+used under the [Apache License 2.0](skills/LICENSE). See [NOTICE.md](NOTICE.md) for what changed.

@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tcpgame"
+version = "0.1.0"
+description = "Turn-based game over a simplified TCP-like protocol"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = ["matplotlib==3.11.2"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.6", "mypy==2.4.1"]
+
+[tool.setuptools.packages.find]
+where = ["source"]
+
+[tool.setuptools.package-data]
+tcpgame = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["source", "."]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+mypy_path = "source"
+files = ["source", "tests", "tools"]
+explicit_package_bases = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "tools/tests"]
+pythonpath = ["source", "."]
+addopts = "--import-mode=importlib --strict-markers"
+markers = [
+    "small: own memory, one thread, under 1 s",
+    "medium: one machine (sockets, files), under 10 s",
+    "large: anything else, under 120 s",
+]

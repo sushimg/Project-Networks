@@ -1,0 +1,6 @@
+#!/bin/sh
+# Runs the check command before a commit.
+export PYTHONDONTWRITEBYTECODE=1
+python=python
+command -v python >/dev/null 2>&1 || python=python3
+cd "$(git rev-parse --show-toplevel)" && exec "$python" -m tools check

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Checks the Backlog line of the commit message.
+export PYTHONDONTWRITEBYTECODE=1
+python=python
+command -v python >/dev/null 2>&1 || python=python3
+exec "$python" "$(git rev-parse --show-toplevel)/tools/check_commit_message.py" "$1"

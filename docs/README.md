@@ -1,0 +1,15 @@
+# Documentation
+
+| Page | Holds |
+| --- | --- |
+| [Setup](getting_started/SETUP.md) | Install, check, run |
+| [Architecture](architecture/ARCHITECTURE.md) | Areas, dependencies, flow of one event |
+| [Design topics](design/README.md) | Who builds what, and how it must behave |
+| [Backlog](BACKLOG.md) | Open work |
+| [Contributing](CONTRIBUTING.md) | From claim to merge |
+| [Style](DOCUMENTATION_STYLE_GUIDE.md) | How pages are written |
+| [Glossary](reference/GLOSSARY.md) | Terms |
+| [Changelog](reference/CHANGELOG.md) | Finished work |
+
+The course files are not in the repository: put your copy in `docs/provided/`, which git
+ignores, and never edit it.
