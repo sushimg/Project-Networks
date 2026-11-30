@@ -77,7 +77,7 @@ mirrors `cli/` by the same table, and `tools/tests/` holds the checker tests.
 ## Sizes are labels
 
 A test's size is a label on the test, registered with the test framework and the build, never a
-folder. The CLI runs a label (`--label small`) or a unit (`--for <path>`). The
+folder. Where the repository's test command can select, it runs a label or a unit, as `AGENTS.md` says. The
 labels and what each allows are in `testing`.
 
 ## Programs

@@ -2,7 +2,7 @@
 
 `skills/` and the code under `tools/` come from [SushiSkills](https://github.com/SushiSystems/SushiSkills),
 Copyright (c) 2026-present Mustafa Garip & Sushi Systems, licensed under the Apache
-License 2.0; see `skills/LICENSE`. Copied from commit `7a8e77e`.
+License 2.0; see `skills/LICENSE`. Copied from commit `3f20b63`.
 
 `skills/sushiskills/references/skill-map.md` was changed: rows of skills not copied
 were removed. The licence path in the headers under `tools/` was set to

@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import tomllib
@@ -82,8 +83,9 @@ def rule_skill(page: Page) -> Iterator[str]:
 
 
 def rule_links(page: Page) -> Iterator[str]:
-    """Yields a finding for each relative link whose file does not exist."""
+    """Yields a finding for each relative link that leaves the repository or has no file."""
     folder = (page.root / page.key).parent
+    top = page.root.resolve()
     fenced = False
     for number, line in enumerate(page.lines, 1):
         if line.lstrip().startswith("```"):
@@ -94,7 +96,11 @@ def rule_links(page: Page) -> Iterator[str]:
         for target in K_LINK.findall(K_INLINE_CODE.sub("", line)):
             if "://" in target or target.startswith(("#", "mailto:")):
                 continue
-            if not (folder / target.split("#")[0]).exists():
+            wanted = Path(os.path.normpath(folder.resolve() / target.split("#")[0]))
+            if not wanted.is_relative_to(top):
+                message = f"link leaves the repository: {target}"
+                yield _issue(page, number, "rule_links", message)
+            elif not wanted.exists():
                 yield _issue(page, number, "rule_links", f"broken link {target}")
 
 

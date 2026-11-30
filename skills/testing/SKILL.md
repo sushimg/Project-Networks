@@ -28,7 +28,8 @@ smallest size that can check the promise; logic only a medium test can check lac
 
 ## Time
 
-The test command fails a run over one.
+Where the repository's test command measures time, it fails a run over one; elsewhere the
+reviewer does.
 
 | Limit | Value |
 | --- | --- |

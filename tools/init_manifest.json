@@ -1,5 +1,5 @@
 {
-  "commit": "7a8e77e",
+  "commit": "3f20b63",
   "languages": [
     "python"
   ],
@@ -41,7 +41,7 @@
     "skills/humanizer/research/hood_turkish_sources.md": "7de962e38261773258c2588e7a3c25453dac95d26e71bfc000724a9d1781b56f",
     "skills/humanizer/research/plain_english_sources.md": "4ffffd748031886c0a2ec4c5c87b4cfc66e6b87685930508ec32815ed1b56906",
     "skills/humanizer/research/turkish_devrik.md": "012b562ad975e4c4851b0528e6cb91b7ff0f9d79b58f52eb1d1c7ee976226258",
-    "skills/logging/SKILL.md": "7cc5e5c13200e92b5b14133dbf49c270b307c3e77d35955157c31b5b2398b8bf",
+    "skills/logging/SKILL.md": "05098c94707fc141b8e2cd84becce5fcc1b9a57d118732753e9830c9610bf5a3",
     "skills/logging/references/examples.md": "e26ce5da706a1ac31e5e18df48640b2a7b16e7c7a504f8588546b745bbb013fd",
     "skills/logging/references/runtime.md": "1fe8dc25871980a757f437ecc69dd0286e9236ca9fba71300a9ee0944b6182a3",
     "skills/logging/references/shape.md": "fe3bb087837b942a0a464c5d458433db2aff6b9a89eca0af6ea365d4af4afc2a",
@@ -50,7 +50,7 @@
     "skills/python-code-style/references/rules.md": "3bb5e011076e1abdab7d3c34a158d98d225caa077bb0ef16268580a605ccf2b6",
     "skills/repository-layout/INTERNAL_MODULES.md": "f6a3bdd68b6d0d604bef5a6c51790d6f21153522d8c5a8058aa1b69362de9e56",
     "skills/repository-layout/SKILL.md": "cdcd4512a14a98dbcbdc4e7a243aff83471b86ace906d0cd5cb3038c6d9504fc",
-    "skills/repository-layout/TESTS.md": "54c0125ab9e6b004bf2aa48978f0227e769f9d168e84cbdf40f269975b67feac",
+    "skills/repository-layout/TESTS.md": "3f0ea2d19e60615924b08939bc793203f2f5b352dd4461724f550b0677f4cc87",
     "skills/repository-layout/references/common-mistakes.md": "0810593db048777894097ca3434a83eb76e8806b7d90d4b5aa5667e954e80f21",
     "skills/repository-layout/references/modules-and-names.md": "d2c3cf88b9c0caf36c37b1b8381ce072a1fdcc5ef99a2d2c0fc5b3e1503aa703",
     "skills/repository-layout/references/root.md": "3e37d554460cbf0fec4c2f34d8f621a96ef7f8bf4b62f6c3bbf59f66dbc4cb81",
@@ -65,13 +65,13 @@
     "skills/sushiskills/references/skill-map.md": "9e4364b32b3d6ad95fcb7196d1cc3b8487da3c8fc5d23078059499bf243d286d",
     "skills/sushiskills/references/solid.md": "329a01881a7d30ab086634c014568fef14b35b3ccb59466ab5b19bd8a9271c01",
     "skills/testing/REVIEWING.md": "ea14adccd42c372d06255699e472176ed0b089674d9f676a8cc67de5522619c7",
-    "skills/testing/SKILL.md": "b7c4fb2290deaf7340bd3923ee05c344ae49122969d3dd8371e5433a3d4c795b",
+    "skills/testing/SKILL.md": "3271335bd9a05b868dd5511d54c0777f8b7224c889861fa539b1c8d78caff9c5",
     "skills/testing/references/architecture.md": "81b23d64d3d8f3991c1402f6b2f732fd1c1000f192701f2d3dfb045f23a440b4",
     "skills/testing/references/determinism.md": "ef6c12b7e6e7432df90b556bbd0e41ebadc72b0045dfb3ba070aae684b60e658",
     "skills/testing/references/oracles.md": "95973f93bb4bbbdf4674b76258932240576deaa62e53928943e1b3c6875d4c0a",
     "skills/testing/references/programs.md": "f4e32f69371628493701d98ffba75034ce74d7c9e2c74adcf598bd1ea67b4d2f",
     "skills/testing/references/running.md": "27985387fd16f8419d06af475f2715b5c1fcfd8042179d6c3cec6c708fb128e9",
-    "skills/testing/references/sizes.md": "4610d92b61f9352a38994ab3507fbb369d322082e95604d07c215a8948a95462",
+    "skills/testing/references/sizes.md": "d4021019472cc833f22bfe0a8311e5453bde029d5f1077432f48861f53be1afa",
     "skills/testing/references/test-shape.md": "7b48240e8e1f2d8b8e0e425197b7ca433f788180380d3a9e1f70eb36ac924af3",
     "skills/testing/references/workflow.md": "d23a02626c3c72e240283b2c1f0963fd35d59313c125eae858d7182ccff93517",
     "skills/unlinked-cleanup/SKILL.md": "0ba152dd726eae19e70d229bf9fea1a6fb6388fd4aab81b239c7249c0f17ef57",
@@ -80,13 +80,13 @@
     "tools/__init__.py": "629b0424d77cb973492c610f07875881b29573c561e9bdf5f7e272eb5d33fb7d",
     "tools/__main__.py": "0f551dec85f4f6124595910e9e5d982497edd4a7171d7b29ae41593adb789e2e",
     "tools/check_commit_message.py": "009d1b218e854e880eb5519ac2d98c05f22f75ae574413b84596625b8ef3fd6e",
-    "tools/check_repository.py": "3453712d7e41013ca0136c536b8b746be440f52b5c0683ef3fc877f47e6cf3a2",
+    "tools/check_repository.py": "ebe164a5de4b5baa163fbb1790280cf5753e5a14ae16ab88a0a27a7c7dad70c0",
     "tools/hooks/commit-msg": "06b609d67b9877685f3d1217abe200e653a9736258c52f5163ae0c05f882ff15",
     "tools/hooks/pre-commit": "1110b6dcc42c402c50e41a3a54967ab9a5a13b6636367d92e8f9854b5141cca9",
     "tools/run_steps.py": "dd1f1db130e4c0f0db83dc87a83b594cec13e8afc122cb7cecc08cbc06e31b40",
     "tools/tests/__init__.py": "f4d8b6aa68810634ace63262a40bb4d33b9485230ecdbcdbaf4ed3e5acf0eceb",
     "tools/tests/test_check_commit_message.py": "d5fb36769374ebc988d3a5ecbf9574da0dc0db6dce2d2d08d4ca19c6dd7e936e",
-    "tools/tests/test_check_repository.py": "4e255f432f20e70df9b62c8af14ec8f12d08f805c87ebe0eab018c8cde35db7f",
+    "tools/tests/test_check_repository.py": "ac28859d1ba7829d765e976af5680d4798b56f2eb4f8a8f680a132449a7b5ea8",
     "tools/tests/test_run_steps.py": "093065053acede349471fadda57f28df30b5ef40272185ce8c7aac632022a9bd"
   }
 }

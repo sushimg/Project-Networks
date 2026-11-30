@@ -30,8 +30,8 @@ the compile-time ceiling or the run-time level evaluates no argument.
 - A record is one line. The default sink is stderr, never stdout.
 - A sink never logs or sets the sink, level or mode.
 - The host connects its logging system to the logger before the first log call.
-- Python: standard `logging`, `_log = logging.getLogger(__name__)`, `%s` not f-strings; handlers
-  only in the entry point; command output is stdout.
+- Python: standard `logging`, one logger per module as the Python code-style skill writes it, `%s` not
+  f-strings; handlers only in the entry point; command output is stdout.
 
 ## What is logged
 

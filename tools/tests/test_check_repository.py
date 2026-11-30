@@ -60,3 +60,17 @@ class CheckRepositoryTest(unittest.TestCase):
         found = list(rule_links(Page(K_HERE, "page.md", (line,))))
 
         self.assertEqual(["page.md:1: rule_links: broken link no.md"], found)
+
+    def test_target_outside_the_repository_is_reported_without_a_lookup(self) -> None:
+        """Reports an existing file outside the root as leaving it."""
+        line = "[a](../test_run_steps.py) [b](../../nothing.md)"
+
+        found = list(rule_links(Page(K_HERE, "page.md", (line,))))
+
+        self.assertEqual(
+            [
+                "page.md:1: rule_links: link leaves the repository: ../test_run_steps.py",
+                "page.md:1: rule_links: link leaves the repository: ../../nothing.md",
+            ],
+            found,
+        )
