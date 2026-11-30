@@ -12,5 +12,22 @@
 
 1. Write your name on the `**Owner:**` line of an `unclaimed` topic. One topic per person.
 2. Read the topic, then the interfaces it names.
-3. Write your plan in `docs/agent/<YYYY_MM_DD>_<TOPIC>/PLAN.md`, with an `**Implements:**` line,
-   and open a pull request with the name and the plan. Code follows once the reviewer accepts it.
+3. Write one plan for the topic in `docs/agent/<YYYY_MM_DD>_<TOPIC>/PLAN.md`, opening like this:
+
+   ```
+   # Plan: PROTOCOL
+
+   **Status:** Open — not started
+   **Implements:** PROTOCOL#C1, PROTOCOL#C2
+   ```
+
+4. Open a pull request with your name and the plan, as in
+   [Contributing](../CONTRIBUTING.md). Code follows once the reviewer accepts it.
+
+## While you work
+
+- The [backlog](../BACKLOG.md) has one row per phase. A commit names the row of the phase it
+  advances; the plan commit advances none and says `Backlog: none (plan)`. This replaces the one row per work folder of `skills/documentation/AGENT_WORK.md`.
+- Starting a phase sets its state to `building`; the pull request that completes it sets `built`,
+  deletes its backlog row and adds the changelog line.
+- With your last phase, move the plan's decisions into the topic and delete the plan folder.

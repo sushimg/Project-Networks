@@ -27,8 +27,8 @@ it. If it is the peer's, declare ERROR. If it is the machine's own and the peer 
 declare ERROR. This catches every impossible packet, as the demo requires.
 
 **Building a packet** from `SendConstraints`: `seq = next_seq`; `ack` = the highest of
-`ack_choices`; `rwnd` random from `max(min_rwnd(ack), 50)` to at least that value and at most 100 where
-possible; `length` random from 1 to `min(max_length, 20)`.
+`ack_choices`; `rwnd` random between `low = max(min_rwnd(ack), 50)` and `max(low, 100)`;
+`length` random from 1 to `min(max_length, 20)`.
 
 **Pretending** (probability 0.15, off with `--no-pretend`): repeat the previous ack when there is
 something newer to acknowledge.
@@ -43,8 +43,9 @@ When the machine is in `may_act` but not `obliged`, it only declares ERROR or st
 - `HumanPlayer` accepts `seq ack rwnd length`, `error` or `quit`. A bad line is explained and
   asked again. `input()` cannot be cancelled, so one reader thread lives for the whole program and
   lines typed while no move is requested are discarded.
-- The screen shows the last packets, the score, who must move, the time limit and, after a ruling,
-  what happened. It never shows validity earlier, not even for the player's own packet.
+- The screen shows the last packets, the score, who must move and, after a ruling, what happened.
+  It shows the time limit where it is known (see `SESSION`). It never shows validity earlier, not
+  even for the player's own packet.
 - A second observer writes a log file under `out/` for the report.
 
 ### Timeline graph
@@ -64,15 +65,16 @@ drawing.
 
 ### Done when
 
-- With a fixed seed the machine's moves are reproducible, and with both switches off every move
-  passes the validator over 1,000 turns.
-- Every trap fails the validator.
+- With a fixed seed the machine's moves are reproducible.
+- With both switches off every move passes the real validator over 1,000 turns, and every trap
+  fails it. Both need `PROTOCOL` merged; until then test against `ScriptedAnalyzer`.
 - The console parser has a table test of good and bad lines.
 - The graph of `K_LECTURE_EXAMPLE` is readable and shows the retransmission.
 
 ### Your report section
 
-"Auto Mode", and the graph and log of the sample run.
+"Auto Mode", and the graph and log of the "Sample Run": one game that covers all six graded
+cases.
 
 ## Phases
 

@@ -25,11 +25,18 @@ configuration that names a tool this repository lacks does not apply.
 
 ## A session
 
-1. The owner's task comes first. With none, take the highest priority `open` row of the backlog.
+1. The owner's task comes first. With none, take the highest priority `open` row of your user's
+   topic.
 2. Before changing a module, read the design topic that owns it.
 3. A defect or limitation you meet and do not fix gets a backlog row.
 4. Before reporting finished, run the checks and say what was and was not verified.
 5. A commit message ends with `Backlog: B-<n>` or `Backlog: none (<reason>)`.
+
+## A new teammate
+
+If your user has just cloned the repository, walk them through "Your first day" in
+`docs/CONTRIBUTING.md`, one step at a time. Show them the topics with their `**Owner:**` lines
+and let them choose. Run nothing that pushes until they say so.
 
 ## Rules of this project
 
@@ -37,16 +44,22 @@ configuration that names a tool this repository lacks does not apply.
   ask your user for the course files. Never edit or commit them. If a design contradicts them,
   stop and say so.
 - Ask your user which topic is theirs (`**Owner:**` line of each topic). Work only in its
-  modules, their tests and its pages.
+  modules, their tests and its pages, plus the backlog rows, changelog lines and manual pages
+  its change makes necessary.
 - The interfaces in `protocol`, `game` and `ports`, the table in `tools/checking/layering.py`
   and every dependency belong to the reviewer. Propose a change; do not make it on the side.
 - A topic's plan is its owner's, written before the first code in
   `docs/agent/<YYYY_MM_DD>_<TOPIC>/PLAN.md`.
+- Nothing goes directly on `main`: work on `feature/<topic>` and open a pull request, whatever
+  `skills/git-workflow` allows. See `docs/CONTRIBUTING.md`.
 - Never claim a topic, push, merge or force anything unless your user asks.
 - Code, comments, documentation and commit messages are in English; talk to the user in their
   language.
 - Source files open with the five line header of `source-comments`, naming
   `Copyright (c) 2026-present Mustafa Garip` and the MIT licence.
+- Loggers are `logging.getLogger("tcpgame.<area>")`.
+- The skills are written for many repositories. An option or a command they mention that
+  `tools/README.md` does not list does not exist here.
 
 ## Map
 

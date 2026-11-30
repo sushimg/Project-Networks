@@ -37,7 +37,8 @@ Initial values on both sides: seq 0, ack 0, rwnd 100.
 
 **`ack_choices`.** Start from the ack of S's last packet (0 if none). Walk R's packets sent since
 then, in order. From any value `v` already reachable, a packet with `seq <= v < seq + length`
-makes `seq + length` reachable too. The result is every reachable value: S may always repeat its
+makes `seq + length` reachable too. The result is every reachable value in ascending order, so
+the first one is S's previous ack: S may always repeat its
 old ack (it pretends a loss), and may advance only over in-order data (Go-Back-N discards the
 rest).
 
@@ -101,8 +102,8 @@ constructor. Names and files are yours.
 
 | Id | Phase | State |
 | --- | --- | --- |
-| P1 | Send constraints, including Go-Back-N and the window | planned |
-| P2 | Validity rules and the validator | planned |
+| C1 | Send constraints, including Go-Back-N and the window | planned |
+| C2 | Validity rules and the validator | planned |
 
 ## Open questions
 

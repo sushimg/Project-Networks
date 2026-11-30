@@ -13,8 +13,8 @@ Next ID: B-14
 
 | ID | Pri | State | Title | Done when |
 | --- | --- | --- | --- | --- |
-| B-1 | P1 | open | PROTOCOL: send constraints with Go-Back-N and window (phase P1) | the PROTOCOL constraint tests pass |
-| B-2 | P1 | open | PROTOCOL: validity rules and validator (phase P2) | the lecture example has no violation and each rule has a boundary test |
+| B-1 | P1 | open | PROTOCOL: send constraints with Go-Back-N and window (phase C1) | the PROTOCOL constraint tests pass |
+| B-2 | P1 | open | PROTOCOL: validity rules and validator (phase C2) | the lecture example has no violation and each rule has a boundary test |
 | B-3 | P1 | open | GAME_RULES: turns and zero window exception (phase G1) | turn and timeout tests pass |
 | B-4 | P1 | open | GAME_RULES: ERROR, scoring and cancellation (phase G2) | every row of the scoring table has a test |
 | B-5 | P1 | open | SESSION: codec and TCP peer link (phase S1) | round trip and rejection tests pass |

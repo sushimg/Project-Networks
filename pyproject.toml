@@ -12,7 +12,7 @@ requires-python = ">=3.12"
 dependencies = ["matplotlib==3.11.2"]
 
 [project.optional-dependencies]
-dev = ["pytest==9.2.0", "ruff==0.17.6", "mypy==2.4.1"]
+dev = ["pytest==9.2.0", "pytest-timeout==2.4.0", "ruff==0.17.6", "mypy==2.4.1"]
 
 [tool.setuptools.packages.find]
 where = ["source"]
@@ -36,7 +36,7 @@ files = ["source", "tests", "tools"]
 explicit_package_bases = true
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "tools/tests"]
+testpaths = ["tests"]
 pythonpath = ["source", "."]
 addopts = "--import-mode=importlib --strict-markers"
 markers = [

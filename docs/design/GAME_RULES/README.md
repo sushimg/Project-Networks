@@ -30,15 +30,17 @@ lands, use `ScriptedValidator` and `ScriptedAnalyzer` from `tests/support/`.
 - The client moves first: `obliged = CLIENT`, `may_act = {CLIENT}`.
 - After a packet from S, the peer R is obliged and alone may act.
 - Exception: R is blocked (`is_blocked`) and S is not. Then `obliged = S` and
-  `may_act = {S, R}`: S must send a window update, R may only declare ERROR or send a probe. This
-  is the one case where a side sends two packets in a row.
+  `may_act = {S, R}`: S must send a window update; R may declare ERROR, or send a one byte probe
+  where `max_length` is 1. This is the one case where a side sends two packets in a row.
+- Both sides blocked: the normal turn holds, and `max_length` is 1 so the game cannot stall.
 
 ### rwnd = 0
 
 The side that closed the window carries the response penalty, because the blocked side has no data
 it is allowed to send; in TCP the receiver's window update is what restarts the flow. The blocked
-side may still send a one byte probe (legal TCP) or ERROR. The same rule covers a window that is
-full of unacknowledged data. Write this reasoning into the report.
+side may still declare ERROR, and may send a one byte probe (legal TCP) when the advertised rwnd
+is 0. A window that is merely full of unacknowledged data follows the same turn rule but allows
+no probe. Write this reasoning into the report.
 
 ### ERROR and scoring
 
@@ -47,28 +49,33 @@ Later packets are recorded but cannot become a second suspect.
 
 | Event | Condition | Ruling | Points | Then |
 | --- | --- | --- | --- | --- |
-| ERROR by X | no suspect | `WRONG_ERROR` | X -1 | Turn unchanged; X sends a packet |
+| ERROR by X | no suspect | `WRONG_ERROR` | X -1 | Turn unchanged; `error_barred = X` until X sends |
 | ERROR by X | suspect is the peer's | `ERROR_CAUGHT` | X +1 | Cancel from the suspect |
 | ERROR by X | suspect is X's, peer has replied | `ERROR_REPORTED` | X +1 | Cancel from the suspect |
-| ERROR by X | suspect is X's, no reply yet | not permitted | | |
+| ERROR by X | the last packet in the history is X's own | not permitted | | |
+| ERROR by X | X is `error_barred` | not permitted | | |
 | Packet by X | suspect is X's, peer has replied | `ERROR_UNNOTICED` | both -1 | Cancel from the suspect, this packet included |
 | Timeout of X | X is obliged | `TIMEOUT` | X -1 | Turn unchanged |
 
 After a cancellation the history is cut before the suspect and the suspect's sender moves again
 from that state. `Ruling.cancelled` lists what was removed, for the screen and the graph.
 
-"Not permitted" matters: without it a side that closes the window with an impossible packet could
-report itself before the peer had any chance to catch it.
+The two refusals are checked first and depend only on what both players can see. A refusal that
+depended on `suspect_index` would tell a player that their own packet was impossible, which the
+assignment forbids. They also stop a side that closes the window with an impossible packet from
+reporting itself before the peer could catch it.
 
 ### Ending
 
-`MatchEnded` sets `is_over`; nothing is permitted afterwards.
+Either side may send `MatchEnded` at any time. It sets `is_over`; nothing is permitted afterwards.
 
 ### Done when
 
 - Each row of the table has a test, with the sides swapped by parametrisation.
 - Scenario 1 with the numbers of the slides (rwnd 50 after receiving 20 bytes) is a test.
 - Applying the same event list twice gives equal states.
+- ERROR on one's own last packet is refused whether or not that packet was impossible.
+- A second ERROR after a wrong one is refused until a packet is sent.
 - The zero window turn exception and its penalty are tested.
 
 ### Your report section

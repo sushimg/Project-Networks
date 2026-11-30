@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from typing import final
 
 from tcpgame.game.public_state import PublicState
+from tcpgame.protocol import Side
 
 
 @final
@@ -21,3 +22,5 @@ class MatchState:
     public: PublicState
     suspect_index: int | None = None
     """Index in the history of the first impossible packet not yet resolved."""
+    error_barred: Side | None = None
+    """The side that declared a wrong ERROR and has not sent a packet since."""

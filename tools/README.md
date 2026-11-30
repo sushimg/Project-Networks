@@ -1,6 +1,6 @@
 # tools
 
-Python 3.11 or newer, standard library only. Run from the repository root.
+These commands use the standard library only; the project itself needs Python 3.12 or newer. Run from the repository root.
 
 | Command | Does |
 | --- | --- |

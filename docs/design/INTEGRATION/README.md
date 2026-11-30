@@ -2,7 +2,7 @@
 
 **Status:** Open — I1 built; I2 and I3 left
 **About:** Keeping the parts fitting, proving the six demo cases and preparing the submission.
-**Modules:** tools, tests/support
+**Modules:** tools, tests/support, source/tcpgame/ports
 **Owner:** Mustafa Garip
 
 ## Problem
@@ -34,15 +34,16 @@ scripted players, in both modes where the case applies.
 
 - `docs/guides/PROJECT_REPORT.md`, assembled from the sections named in each topic, plus member
   contributions taken from the commit history. Exported to PDF.
-- Zip of the repository without `.venv`, `out` and `.git`, with the run instructions of
+- Zip of the repository without `.venv`, `out`, `.git` and `docs/provided`, with the run instructions of
   `docs/getting_started/SETUP.md`.
 - A rehearsal of both demo parts with the machine switches off.
 
 ### Order of merges
 
 PROTOCOL and GAME_RULES do not depend on each other's code, nor do SESSION and
-PLAYERS_AND_VIEWS: all four start at once against the test doubles. They meet in `app`, so S3
-comes after the others have merged their first working versions.
+PLAYERS_AND_VIEWS: all four start at once against the test doubles in `tests/support/`. Two
+things wait: the acceptance of V1 needs C1 and C2, and S3 composes the real classes, so it comes
+after the others have merged their first working versions.
 
 ## Phases
 

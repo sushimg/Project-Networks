@@ -6,7 +6,7 @@
 | [Architecture](architecture/ARCHITECTURE.md) | Areas, dependencies, flow of one event |
 | [Design topics](design/README.md) | Who builds what, and how it must behave |
 | [Backlog](BACKLOG.md) | Open work |
-| [Contributing](CONTRIBUTING.md) | From claim to merge |
+| [Contributing](CONTRIBUTING.md) | From taking a topic to merge |
 | [Style](DOCUMENTATION_STYLE_GUIDE.md) | How pages are written |
 | [Glossary](reference/GLOSSARY.md) | Terms |
 | [Changelog](reference/CHANGELOG.md) | Finished work |

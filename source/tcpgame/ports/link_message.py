@@ -27,6 +27,7 @@ class Commit:
     """Holds an event the server ordered, with the digest of the resulting state."""
 
     index: int
+    """Position among committed events, from 1."""
     event: GameEvent
     digest: str
 

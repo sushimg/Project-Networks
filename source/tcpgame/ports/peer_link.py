@@ -21,7 +21,7 @@ class PeerLink(Protocol):
         ...
 
     def send(self, message: LinkMessage) -> None:
-        """Sends one message to the peer."""
+        """Sends one message; a failure is delivered as ``LinkClosed``, never raised."""
         ...
 
     def close(self) -> None:
