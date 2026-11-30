@@ -3,7 +3,7 @@
 **Status:** Open — contracts built, area not started
 **About:** The deterministic referee that turns events into state and score.
 **Modules:** source/tcpgame/game
-**Owner:** unclaimed
+**Owner:** Boran Cem Goksu
 
 ## Problem
 
