@@ -31,19 +31,39 @@ full rules are in the course's assignment, which is not part of this repository.
 
 ## Build
 
-Needs Python 3.12 or newer.
+Needs Python 3.12 or newer. Every dependency version is pinned in `pyproject.toml` alone; the two
+files below install from it and repeat no version.
+
+| File | Installs |
+| --- | --- |
+| `requirements.txt` | The project in editable mode with its `dev` extra: pytest, pytest-timeout, ruff, mypy |
+| `environment.yml` | A conda environment named `project-networks` with Python 3.12, then `requirements.txt` |
+
+With conda:
+
+```
+conda env create -f environment.yml
+conda activate project-networks
+git config core.hooksPath tools/hooks   # once per clone
+python -m tools check             # format, lint, types, tests, layering
+```
+
+After `pyproject.toml` changes, `conda env update -f environment.yml` brings the environment in
+step.
+
+With a virtual environment:
 
 ```
 python -m venv .venv
 .venv\Scripts\activate            # Windows
 source .venv/bin/activate         # Linux, macOS
-pip install -e ".[dev]"
+pip install -r requirements.txt
 git config core.hooksPath tools/hooks   # once per clone
 python -m tools check             # format, lint, types, tests, layering
 ```
 
-With conda, `conda env create -f environment.yml` and `conda activate project-networks` take the
-place of the first three lines; `pip install -r requirements.txt` is the same as the fourth.
+The git hooks run the check, so commit inside the activated environment; outside it ruff, mypy and
+pytest are missing and the commit is refused.
 
 ## Joining the work
 
