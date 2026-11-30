@@ -1,0 +1,2 @@
+# The development install; the versions are pinned in pyproject.toml.
+-e .[dev]

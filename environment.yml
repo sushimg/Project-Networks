@@ -1,0 +1,9 @@
+# A conda environment for development; the versions are pinned in pyproject.toml.
+name: project-networks
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -r requirements.txt

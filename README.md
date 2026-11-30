@@ -42,6 +42,9 @@ git config core.hooksPath tools/hooks   # once per clone
 python -m tools check             # format, lint, types, tests, layering
 ```
 
+With conda, `conda env create -f environment.yml` and `conda activate project-networks` take the
+place of the first three lines; `pip install -r requirements.txt` is the same as the fourth.
+
 ## Joining the work
 
 Write your name on the `**Owner:**` line of an `unclaimed` topic, one per person. Open work is in

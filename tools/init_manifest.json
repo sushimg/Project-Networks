@@ -1,5 +1,5 @@
 {
-  "commit": "3f20b63",
+  "commit": "af82dea",
   "languages": [
     "python"
   ],
@@ -17,7 +17,7 @@
     "skills/dependencies/references/sibling-library.md": "c162d7db654dcd40fc9c10e8e1305e7ba79b48abb48f721fc2fabfa70cec9a13",
     "skills/design/SKILL.md": "37a8e0cf66de6140c44abfdacec97a19e25ee016cb70c85b62acb575efe99352",
     "skills/documentation/AGENT_WORK.md": "988e42b93de08568a89116d7f3249939ff887b0960b3a994046ea5814b8f8a5a",
-    "skills/documentation/CHANGELOG_FORMAT.md": "87a303a6564bd0a5c2361c77a22dd8b3a51aef180e460d091d0e754b1a58b50a",
+    "skills/documentation/CHANGELOG_FORMAT.md": "5cf8fd35965ac672ef566304b534308e34e8413d4b15fa9d312ecf0523cf8415",
     "skills/documentation/DESIGN_FORMAT.md": "d50b982fc674822b91c23c811a005671988d1f8dfeefadfe6126d6ded19412da",
     "skills/documentation/SKILL.md": "d6f4e3cdcd2929602b003aa8e056b48b05d23ec2aea1fffe15f53613f2c11a6d",
     "skills/documentation/references/manual.md": "c1da8eb6f3d4770af28e705280c6c1fbf32bbd20f0b8933fbe298a00bb10f455",
@@ -80,13 +80,13 @@
     "tools/__init__.py": "629b0424d77cb973492c610f07875881b29573c561e9bdf5f7e272eb5d33fb7d",
     "tools/__main__.py": "0f551dec85f4f6124595910e9e5d982497edd4a7171d7b29ae41593adb789e2e",
     "tools/check_commit_message.py": "009d1b218e854e880eb5519ac2d98c05f22f75ae574413b84596625b8ef3fd6e",
-    "tools/check_repository.py": "ebe164a5de4b5baa163fbb1790280cf5753e5a14ae16ab88a0a27a7c7dad70c0",
+    "tools/check_repository.py": "96c69941c386bfa3def3ff74c8ba15ed625c671974159dd1d2d7a223303ca6b3",
     "tools/hooks/commit-msg": "06b609d67b9877685f3d1217abe200e653a9736258c52f5163ae0c05f882ff15",
     "tools/hooks/pre-commit": "1110b6dcc42c402c50e41a3a54967ab9a5a13b6636367d92e8f9854b5141cca9",
     "tools/run_steps.py": "dd1f1db130e4c0f0db83dc87a83b594cec13e8afc122cb7cecc08cbc06e31b40",
     "tools/tests/__init__.py": "f4d8b6aa68810634ace63262a40bb4d33b9485230ecdbcdbaf4ed3e5acf0eceb",
     "tools/tests/test_check_commit_message.py": "d5fb36769374ebc988d3a5ecbf9574da0dc0db6dce2d2d08d4ca19c6dd7e936e",
-    "tools/tests/test_check_repository.py": "ac28859d1ba7829d765e976af5680d4798b56f2eb4f8a8f680a132449a7b5ea8",
+    "tools/tests/test_check_repository.py": "02c2728bbc79bd19a5ca5815db03550c38fbccfd56dc0e37169d07e56bf753b1",
     "tools/tests/test_run_steps.py": "093065053acede349471fadda57f28df30b5ef40272185ce8c7aac632022a9bd"
   }
 }

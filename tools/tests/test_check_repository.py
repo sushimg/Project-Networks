@@ -9,7 +9,15 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from tools.check_repository import K_BACKLOG, Page, rule_backlog, rule_links, rule_skill
+from tools.check_repository import (
+    K_BACKLOG,
+    K_CHANGELOG,
+    Page,
+    rule_backlog,
+    rule_changelog,
+    rule_links,
+    rule_skill,
+)
 
 K_HERE = Path(__file__).resolve().parent
 K_HEAD = (
@@ -17,6 +25,14 @@ K_HEAD = (
     "| ID | Pri | State | Title | Done when |",
     "| --- | --- | --- | --- | --- |",
 )
+
+
+K_GOOD_ENTRY = "- 2026-09-15 — matter: Reserved the list (`list.hpp`)."
+
+
+def changelog(*lines: str) -> Page:
+    """Returns a changelog page holding the given lines."""
+    return Page(K_HERE, K_CHANGELOG, ("# Changelog", "") + lines)
 
 
 def backlog(*rows: str) -> Page:
@@ -74,3 +90,66 @@ class CheckRepositoryTest(unittest.TestCase):
             ],
             found,
         )
+
+    def test_well_formed_changelog_is_accepted(self) -> None:
+        """Reports nothing for entries newest first under the two allowed sections."""
+        page = changelog(
+            "## Unreleased",
+            "",
+            K_GOOD_ENTRY,
+            "- 2026-09-14 — repo: Added the hooks (`tools/hooks/`, `AGENTS.md`).",
+            "",
+            "## v0.3.0 — 2026-09-01",
+            "",
+            "- 2026-08-28 — render: Fixed the exposure (`star.vert`).",
+        )
+
+        self.assertEqual([], list(rule_changelog(page)))
+
+    def test_each_malformed_entry_is_reported(self) -> None:
+        """Reports one finding per bad entry."""
+        entries = (
+            "- 2026-09-15 matter: Reserved the list (`list.hpp`).",
+            "- 2026-09-15 — matter: reserved the list (`list.hpp`).",
+            "- 2026-09-15 — matter: Reserved the list.",
+            "- 2026-13-15 — matter: Reserved the list (`list.hpp`).",
+            "- 2026-09-15 — matter: Reserved the list (`a`, `b`, `c`, `d`, `e`, `f`).",
+            "- 2026-09-15 — matter: Reserved " + "x" * 240 + " (`list.hpp`).",
+            "* 2026-09-15 — matter: Reserved the list (`list.hpp`).",
+        )
+        for entry in entries:
+            with self.subTest(entry=entry):
+                found = list(rule_changelog(changelog("## Unreleased", entry)))
+                self.assertEqual(1, len(found), found)
+
+    def test_older_entry_above_a_newer_one_is_reported(self) -> None:
+        """Reports the newer entry, which is out of order."""
+        page = changelog(
+            "## Unreleased",
+            "- 2026-09-14 — repo: Added the hooks (`tools/hooks/`).",
+            K_GOOD_ENTRY,
+        )
+
+        found = list(rule_changelog(page))
+
+        self.assertEqual(
+            ["docs/reference/CHANGELOG.md:5: rule_changelog: entries are newest first"], found
+        )
+
+    def test_missing_unreleased_section_is_reported(self) -> None:
+        """Reports the first section when it is a release."""
+        page = changelog("## v0.2.0 — 2026-08-01", K_GOOD_ENTRY)
+
+        self.assertEqual(1, len(list(rule_changelog(page))))
+
+    def test_bad_release_heading_and_old_release_are_reported(self) -> None:
+        """Reports a heading without its date and a second release kept."""
+        page = changelog("## Unreleased", "## v0.3.0", "## v0.2.0 — 2026-08-01")
+
+        self.assertEqual(2, len(list(rule_changelog(page))))
+
+    def test_other_pages_are_not_read_as_a_changelog(self) -> None:
+        """Ignores any page but the changelog."""
+        page = Page(K_HERE, "docs/README.md", ("## Anything", "- a list item"))
+
+        self.assertEqual([], list(rule_changelog(page)))

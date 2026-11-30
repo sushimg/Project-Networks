@@ -29,6 +29,9 @@ One file, `docs/reference/CHANGELOG.md`, grouped by release, newest first.
 
 A change that needs more than five places is more than one entry.
 
+The check command of a repository made from the SushiSkills template refuses a heading, an entry,
+an order or a length outside this table.
+
 **Release.** When a version ships, `## Unreleased` is renamed to `## vX.Y.Z — YYYY-MM-DD` and a
 new empty `## Unreleased` opens above it. The live file keeps `Unreleased` and the latest
 release; every older release section is deleted, and the tag of its release holds the file as it was
