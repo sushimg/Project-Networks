@@ -18,6 +18,7 @@ from tcpgame.game.match_state import MatchState
 from tcpgame.game.outcome import Outcome
 from tcpgame.game.public_state import PublicState
 from tcpgame.game.referee import Referee
+from tcpgame.game.rules_referee import RulesReferee
 from tcpgame.game.ruling import Ruling, RulingKind
 from tcpgame.game.score import Score
 
@@ -31,6 +32,7 @@ __all__ = [
     "PublicState",
     "Referee",
     "ResponseTimedOut",
+    "RulesReferee",
     "Ruling",
     "RulingKind",
     "Score",

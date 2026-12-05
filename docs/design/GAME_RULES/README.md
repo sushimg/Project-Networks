@@ -1,6 +1,6 @@
 # Game rules: turns, ERROR, scoring, rwnd = 0
 
-**Status:** Open — contracts built, area not started
+**Status:** Shipped — 2026-12-05
 **About:** The deterministic referee that turns events into state and score.
 **Modules:** source/tcpgame/game
 **Owner:** Boran Cem Goksu
@@ -15,15 +15,17 @@ same score from the same events. Demo cases 4, 5 and 6 test this part.
 
 The referee is a pure function of state and event, with no clock, socket or console. Time reaches
 it only as a `ResponseTimedOut` event. State is immutable, so cancelling means building the state
-from a shorter history. The referee depends on `PacketValidator` and `ConnectionAnalyzer`, never
-on their implementations.
+from a shorter history. The shared `Referee` protocol stays unchanged in `referee.py`; the game
+package exports its concrete `RulesReferee` implementation from `rules_referee.py`. The referee
+depends on `PacketValidator` and `ConnectionAnalyzer`, never on their implementations.
 
 ## Design
 
 ### What you implement
 
-`Referee` (`source/tcpgame/game/referee.py`): `initial_state`, `permits`, `apply`. Until PROTOCOL
-lands, use `ScriptedValidator` and `ScriptedAnalyzer` from `tests/support/`.
+`RulesReferee` (`source/tcpgame/game/rules_referee.py`) implements `Referee`
+(`source/tcpgame/game/referee.py`): `initial_state`, `permits`, `apply`. Until PROTOCOL lands, use
+`ScriptedValidator` and `ScriptedAnalyzer` from `tests/support/`.
 
 ### Turns
 
@@ -33,6 +35,8 @@ lands, use `ScriptedValidator` and `ScriptedAnalyzer` from `tests/support/`.
   `may_act = {S, R}`: S must send a window update; R may declare ERROR, or send a one byte probe
   where `max_length` is 1. This is the one case where a side sends two packets in a row.
 - Both sides blocked: the normal turn holds, and `max_length` is 1 so the game cannot stall.
+- The turn exception follows `is_blocked`. `PacketValidator` checks whether a blocked side's
+  packet is a legal one-byte probe when `max_length` is 1, and rejects a probe when `max_length` is 0.
 
 ### rwnd = 0
 
@@ -86,8 +90,8 @@ Either side may send `MatchEnded` at any time. It sets `is_over`; nothing is per
 
 | Id | Phase | State |
 | --- | --- | --- |
-| G1 | Turns, packets and the zero window exception | planned |
-| G2 | ERROR, scoring and cancellation | planned |
+| G1 | Turns, packets and the zero window exception | built |
+| G2 | ERROR, scoring and cancellation | built |
 
 ## Open questions
 
