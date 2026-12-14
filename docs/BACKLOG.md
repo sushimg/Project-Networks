@@ -13,7 +13,6 @@ Next ID: B-14
 
 | ID | Pri | State | Title | Done when |
 | --- | --- | --- | --- | --- |
-| B-7 | P2 | open | SESSION: composition root and command line (phase S3) | two terminals play a match on localhost |
 | B-11 | P2 | open | INTEGRATION: end to end demo case tests (phase I2) | six cases pass in their modes |
 | B-12 | P2 | open | INTEGRATION: report, packaging and rehearsal (phase I3) | the PDF and the zip are uploaded |
 | B-13 | P1 | decision | INTEGRATION: ask the instructor the eight open questions | docs/design/INTEGRATION/QUESTIONS_TO_HOCA.md is empty and the topics hold the answers |

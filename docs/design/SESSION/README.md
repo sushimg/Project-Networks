@@ -1,6 +1,6 @@
 # Session and network: two programs, one history
 
-**Status:** Open — S1 and S2 built; S3 left
+**Status:** Shipped — 2026-12-14
 **About:** The TCP connection, the message format, the event order, the timer and the command line.
 **Modules:** source/tcpgame/session, source/tcpgame/net, source/tcpgame/app
 **Owner:** Başar Metin
@@ -94,12 +94,17 @@ list sorted by that value: a `frozenset` has no stable order between two process
 
 ```
 tcpgame serve   --port 5000 --player human|machine --time-limit 60
-tcpgame connect --host 127.0.0.1 --port 5000 --player human|machine
-common:         --no-traps --no-pretend --seed N --graph out/game.png --show-graph
+tcpgame connect --host 127.0.0.1 --port 5000 --player human|machine --wait 10
+common:         --host --no-traps --no-pretend --seed N --graph PATH --log PATH --show-graph --verbose
 ```
 
-Defaults: host `127.0.0.1`, port 5000, `--player human`, 60 s, graph `out/game.png`, a random
-seed. The `[project.scripts]` entry `tcpgame` goes into `pyproject.toml` in the S3 pull request.
+Defaults: host `127.0.0.1`, port 5000, `--player human`, 60 s, a random seed, graph
+`out/game-<side>.png` and log `out/match-<side>.log`; the side is in the name so that two programs
+in one folder never write the same file. `--wait` is how long `connect` keeps trying, so the two
+may be started in either order. `serve --port 0` picks a free port and prints it.
+
+With `--show-graph` the session runs on a second thread and the window on the main one. The first
+Ctrl+C ends the match for both programs; a second stops at once.
 
 Two-player mode is both programs with `--player human`; auto mode gives one of them `machine`.
 The two machine switches apply to the machine player.
@@ -127,8 +132,8 @@ The shared doubles never return a ruling, submit late or record. Write those you
 | --- | --- | --- |
 | S1 | Codec and TCP peer link | built |
 | S2 | Session loops, timer and digest | built |
-| S3 | Composition root and command line | planned |
+| S3 | Composition root and command line | built |
 
 ## Open questions
 
-- `--show-graph` needs the graph window on the main thread; `app` settles this in phase S3.
+None.

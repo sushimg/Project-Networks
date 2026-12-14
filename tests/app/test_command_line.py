@@ -1,0 +1,62 @@
+# test_command_line.py
+# Project Networks - https://github.com/sushimg/Project-Networks
+# Copyright (c) 2026-present Mustafa Garip
+# Licensed under the MIT License.
+# See LICENSE in the repository root.
+"""Checks the command line."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from tcpgame.app import parse_options
+from tcpgame.protocol import Side
+
+
+@pytest.mark.small
+def test_serve_has_the_documented_defaults() -> None:
+    """Checks host, port, player, time limit and the output files."""
+    options = parse_options(["serve"])
+
+    assert (options.side, options.host, options.port) == (Side.SERVER, "127.0.0.1", 5000)
+    assert (options.is_machine, options.sets_traps, options.pretends) == (False, True, True)
+    assert options.time_limit_seconds == 60
+    assert options.graph_path == Path("out/game-server.png")
+
+
+@pytest.mark.small
+def test_connect_takes_the_machine_switches() -> None:
+    """Checks the demo setting of auto mode."""
+    options = parse_options(
+        ["connect", "--player", "machine", "--no-traps", "--no-pretend", "--seed", "3"]
+    )
+
+    assert options.side is Side.CLIENT
+    assert (options.is_machine, options.sets_traps, options.pretends, options.seed) == (
+        True,
+        False,
+        False,
+        3,
+    )
+
+
+@pytest.mark.small
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        [],
+        ["serve", "--port", "70000"],
+        ["connect", "--port", "0"],
+        ["serve", "--time-limit", "0"],
+        ["serve", "--time-limit", "nan"],
+        ["connect", "--wait", "-1"],
+        ["connect", "--time-limit", "5"],
+        ["serve", "--player", "robot"],
+    ],
+)
+def test_a_wrong_line_exits_with_the_usage(arguments: list[str]) -> None:
+    """Checks that nothing starts on bad arguments."""
+    with pytest.raises(SystemExit):
+        parse_options(arguments)
