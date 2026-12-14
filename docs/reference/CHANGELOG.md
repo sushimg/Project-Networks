@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-14 — integration: Added a test for each demo case in each graded mode, closing B-11 (`tests/integration/`).
 - 2026-12-14 — app: Added the `tcpgame serve` and `connect` commands, closing B-7 (`source/tcpgame/app/`).
 - 2026-12-14 — timeline: Added the packet flow graph, saved as PNG and shown live, closing B-10 (`source/tcpgame/timeline/`).
 - 2026-12-14 — console: Added the human player, the text screen and the match log, closing B-9 (`source/tcpgame/console/`).

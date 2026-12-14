@@ -1,6 +1,6 @@
 # Integration: review, demo and submission
 
-**Status:** Open — I1 built; I2 and I3 left
+**Status:** Open — I1 and I2 built; I3 left
 **About:** Keeping the parts fitting, proving the six demo cases and preparing the submission.
 **Modules:** tools, tests/support, source/tcpgame/ports
 **Owner:** Mustafa Garip
@@ -50,7 +50,7 @@ after the others have merged their first working versions.
 | Id | Phase | State |
 | --- | --- | --- |
 | I1 | Repository, interfaces, tools and designs | built |
-| I2 | End to end demo tests | planned |
+| I2 | End to end demo tests | built |
 | I3 | Report, packaging and rehearsal | planned |
 
 ## Open questions

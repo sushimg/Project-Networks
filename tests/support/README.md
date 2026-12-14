@@ -14,3 +14,5 @@ Test doubles for the interfaces, so each area is built before the others exist.
 | `manual_player.py` | `Player`: plays what a test dictates |
 | `record_list.py` | `MatchObserver`: keeps the records |
 | `match_table.py` | Two real sessions over `memory_peer_link.py`, without threads |
+| `game_process.py` | One program as a process a test types into |
+| `sample_run.py` | A two-player game covering the six cases; `python -m tests.support.sample_run` |
