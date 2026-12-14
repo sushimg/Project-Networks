@@ -19,6 +19,8 @@ class Proposal:
     """Holds an event the client asks the server to commit."""
 
     event: GameEvent
+    after_index: int
+    """Number of commits the client had seen when it made the event."""
 
 
 @final
@@ -34,10 +36,28 @@ class Commit:
 
 @final
 @dataclass(frozen=True, slots=True)
+class Refusal:
+    """Holds why the server did not commit a proposal."""
+
+    after_index: int
+    """The ``after_index`` of the refused proposal."""
+    reason: str
+
+
+@final
+@dataclass(frozen=True, slots=True)
+class Settings:
+    """Holds what the server decided for both programs, sent once at the start."""
+
+    time_limit_seconds: float
+
+
+@final
+@dataclass(frozen=True, slots=True)
 class LinkClosed:
     """Holds why the connection ended; produced locally, never sent."""
 
     reason: str
 
 
-LinkMessage = Proposal | Commit | LinkClosed
+LinkMessage = Proposal | Commit | Refusal | Settings | LinkClosed

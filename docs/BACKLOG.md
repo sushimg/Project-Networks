@@ -13,8 +13,6 @@ Next ID: B-14
 
 | ID | Pri | State | Title | Done when |
 | --- | --- | --- | --- | --- |
-| B-5 | P1 | open | SESSION: codec and TCP peer link (phase S1) | round trip and rejection tests pass |
-| B-6 | P1 | open | SESSION: session loops, timer and digest (phase S2) | both loops pass over MemoryPeerLink |
 | B-7 | P2 | open | SESSION: composition root and command line (phase S3) | two terminals play a match on localhost |
 | B-8 | P1 | open | PLAYERS_AND_VIEWS: machine player (phase V1) | 1,000 switched-off turns are valid and every trap is not |
 | B-9 | P1 | open | PLAYERS_AND_VIEWS: human player, screen and log (phase V2) | the parser table test passes and no validity is shown early |

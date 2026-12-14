@@ -8,7 +8,14 @@
 from __future__ import annotations
 
 from tcpgame.ports.clock import Clock
-from tcpgame.ports.link_message import Commit, LinkClosed, LinkMessage, Proposal
+from tcpgame.ports.link_message import (
+    Commit,
+    LinkClosed,
+    LinkMessage,
+    Proposal,
+    Refusal,
+    Settings,
+)
 from tcpgame.ports.match_observer import MatchObserver
 from tcpgame.ports.match_record import MatchRecord
 from tcpgame.ports.peer_link import PeerLink
@@ -24,4 +31,6 @@ __all__ = [
     "PeerLink",
     "Player",
     "Proposal",
+    "Refusal",
+    "Settings",
 ]

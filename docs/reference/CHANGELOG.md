@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 2026-12-14 — session: Added the server and client loops, response timer and state digest, closing B-6 (`source/tcpgame/session/`).
+- 2026-12-14 — net: Added the JSON codec and TCP peer link, closing B-5 (`source/tcpgame/net/`).
+- 2026-12-14 — ports: Added `Refusal` and `Settings` and gave `Proposal` an `after_index` (`link_message.py`).
 - 2026-12-14 — protocol: Added Go-Back-N send constraints and the five validity rules, closing B-1 and B-2 (`source/tcpgame/protocol/`).
 - 2026-12-14 — game: Fixed the turn after a cancellation, which could oblige a blocked side with no legal packet (`rules_referee.py`).
 - 2026-12-05 — game: Implemented deterministic turns, scoring and cancellation (`RulesReferee`).
