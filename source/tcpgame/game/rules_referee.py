@@ -44,9 +44,8 @@ class RulesReferee(Referee):
 
     def initial_state(self) -> MatchState:
         """Returns an empty match in which the client moves first."""
-        client = Side.CLIENT
-        public = PublicState((), Score(), client, frozenset({client}))
-        return MatchState(public)
+        obliged, may_act = self._turn_after(())
+        return MatchState(PublicState((), Score(), obliged, may_act))
 
     def permits(self, state: MatchState, event: GameEvent) -> bool:
         """Returns whether the event follows the visible turn and refusal rules."""
@@ -158,23 +157,26 @@ class RulesReferee(Referee):
         extra_cancelled: tuple[Transmission, ...],
         error_barred: Side | None,
     ) -> Outcome:
-        """Cuts history at the first impossible packet and resumes its sender's turn."""
+        """Cuts history at the first impossible packet and restores the turn of that point."""
         public = state.public
-        suspect = public.history[suspect_index]
         cancelled = (*public.history[suspect_index:], *extra_cancelled)
         score = public.score
         for side, delta in points:
             score = score.add(side, delta)
-        sender = suspect.sender
-        next_public = PublicState(
-            public.history[:suspect_index],
-            score,
-            sender,
-            frozenset({sender}),
-            public.is_over,
-        )
+        history = public.history[:suspect_index]
+        obliged, may_act = self._turn_after(history)
+        next_public = PublicState(history, score, obliged, may_act, public.is_over)
         ruling = Ruling(kind, points, cancelled)
         return Outcome(MatchState(next_public, None, error_barred), (ruling,))
+
+    def _turn_after(
+        self,
+        history: Sequence[Transmission],
+    ) -> tuple[Side, frozenset[Side]]:
+        """Returns who is obliged and who may act when ``history`` is in force."""
+        if not history:
+            return Side.CLIENT, frozenset({Side.CLIENT})
+        return self._next_turn(history, history[-1].sender)
 
     def _next_turn(
         self,

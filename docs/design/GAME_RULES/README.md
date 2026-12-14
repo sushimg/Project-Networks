@@ -61,8 +61,10 @@ Later packets are recorded but cannot become a second suspect.
 | Packet by X | suspect is X's, peer has replied | `ERROR_UNNOTICED` | both -1 | Cancel from the suspect, this packet included |
 | Timeout of X | X is obliged | `TIMEOUT` | X -1 | Turn unchanged |
 
-After a cancellation the history is cut before the suspect and the suspect's sender moves again
-from that state. `Ruling.cancelled` lists what was removed, for the screen and the graph.
+After a cancellation the history is cut before the suspect and the turn is the one that history
+had. The suspect's sender may therefore send again. It is obliged too, except where it was the
+blocked side in a window update turn: then the side that closed the window stays obliged, because
+the blocked side may have no legal packet at all. `Ruling.cancelled` lists what was removed, for the screen and the graph.
 
 The two refusals are checked first and depend only on what both players can see. A refusal that
 depended on `suspect_index` would tell a player that their own packet was impossible, which the

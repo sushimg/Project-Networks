@@ -437,3 +437,22 @@ def test_rules_referee_replays_the_same_events_to_the_same_state() -> None:
     )
 
     assert _apply_events(referee, events) == _apply_events(referee, events)
+
+
+@pytest.mark.small
+@pytest.mark.parametrize("closer", list(Side))
+def test_rules_referee_restores_the_window_turn_after_cancelling_a_probe(closer: Side) -> None:
+    """Checks that a cancelled packet of a blocked side does not oblige that side."""
+    blocked = closer.peer
+    referee = _make_referee(
+        blocked_sides=frozenset({blocked}),
+        max_lengths={blocked: 0},
+        impossible_packets=(K_BAD_PACKET,),
+    )
+    state = referee.apply(_state_for(closer), PacketSent(closer, K_VALID_PACKET)).state
+    state = referee.apply(state, PacketSent(blocked, K_BAD_PACKET)).state
+
+    outcome = referee.apply(state, ErrorDeclared(closer))
+
+    assert outcome.state.public.obliged is closer
+    assert outcome.state.public.may_act == frozenset({closer, blocked})
