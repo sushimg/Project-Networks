@@ -29,6 +29,19 @@ Lost data is resent with Go-Back-N after three duplicate acks; there is no retra
 A player plays another player or the machine, and the match is drawn as a packet timeline. The
 full rules are in the course's assignment, which is not part of this repository.
 
+## Play
+
+After installing as below, in two terminals:
+
+```
+tcpgame serve                 # first
+tcpgame connect               # second
+```
+
+Add `--player machine --no-traps --no-pretend` to one of them to play against the machine, and
+`--show-graph` for the live timeline. The [tutorial](tutorial.md) ([Türkçe](egitici.md)) walks
+through every demo case.
+
 ## Build
 
 Needs Python 3.12 or newer. Every dependency version is pinned in `pyproject.toml` alone; the two
@@ -65,10 +78,9 @@ python -m tools check             # format, lint, types, tests, layering
 The git hooks run the check, so commit inside the activated environment; outside it ruff, mypy and
 pytest are missing and the commit is refused.
 
-## Joining the work
+## Who owns what
 
-Write your name on the `**Owner:**` line of an `unclaimed` topic, one per person. Open work is in
-the [backlog](docs/BACKLOG.md).
+Open work is in the [backlog](docs/BACKLOG.md).
 
 | Topic | You build | Demo cases |
 | --- | --- | --- |
@@ -78,8 +90,6 @@ the [backlog](docs/BACKLOG.md).
 | [PLAYERS_AND_VIEWS](docs/design/PLAYERS_AND_VIEWS/README.md) | Machine player, console, timeline graph | auto mode, graph |
 | [INTEGRATION](docs/design/INTEGRATION/README.md) | Review, end to end tests, submission (reviewer) | all |
 
-Each design says what to build and how it must behave. The plan is yours: write it in
-`docs/agent/<YYYY_MM_DD>_<TOPIC>/PLAN.md` and open a pull request before the first code.
 
 ## How it fits together
 
@@ -97,9 +107,9 @@ the [architecture](docs/architecture/ARCHITECTURE.md).
 
 ## Status
 
-The interfaces, test doubles, tools and designs are in place. **The game is not playable yet:**
-the rules, the network and the players are open work, listed in the
-[backlog](docs/BACKLOG.md).
+The game is playable in both modes and each demo case has an end to end test. Left before the
+submission: the member contributions in the [report](docs/guides/PROJECT_REPORT.md), a rehearsal
+and the upload.
 
 ## Documentation
 

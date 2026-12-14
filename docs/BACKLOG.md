@@ -13,5 +13,5 @@ Next ID: B-14
 
 | ID | Pri | State | Title | Done when |
 | --- | --- | --- | --- | --- |
-| B-12 | P2 | open | INTEGRATION: report, packaging and rehearsal (phase I3) | the PDF and the zip are uploaded |
-| B-13 | P1 | decision | INTEGRATION: ask the instructor the eight open questions | docs/design/INTEGRATION/QUESTIONS_TO_HOCA.md is empty and the topics hold the answers |
+| B-12 | P2 | open | INTEGRATION: fill the member contributions, rehearse both demo parts and upload (phase I3) | the PDF and the zip are on Blackboard |
+| B-13 | P1 | decision | INTEGRATION: ask the instructor the nine open questions | docs/design/INTEGRATION/QUESTIONS_TO_HOCA.md is empty and the topics hold the answers |

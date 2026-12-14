@@ -111,4 +111,4 @@ analyzer and the rules through its constructor. The package
 
 ## Open questions
 
-Questions 5 and 6 of [the questions to the instructor](../INTEGRATION/QUESTIONS_TO_HOCA.md).
+Questions 5, 6 and 9 of [the questions to the instructor](../INTEGRATION/QUESTIONS_TO_HOCA.md).

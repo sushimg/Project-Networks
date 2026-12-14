@@ -6,9 +6,10 @@ You need write access to the GitHub repository (ask the reviewer, Mustafa Garip)
 course files.
 
 1. Follow [Setup](getting_started/SETUP.md) until `python -m tools check` prints `OK`.
-2. Read [Design topics](design/README.md) and pick an `unclaimed` one.
+2. Read [Design topics](design/README.md) and find the one with your name on its `**Owner:**`
+   line.
 3. `git switch -c feature/<topic>`, for example `feature/session`.
-4. Write your name on the topic's `**Owner:**` line.
+4. If the topic is `unclaimed`, write your name on its `**Owner:**` line.
 5. Write the plan. For each phase it lists the files to add, the tests in the order you write
    them, and what you are unsure about. The path and opening lines are in
    [Design topics](design/README.md). Open questions do not block it: plan on the assumption each

@@ -28,6 +28,9 @@ client session <-- Commit(index, event, digest) --
    Referee.apply, compare digest          both: MatchObserver.on_record -> screen, log, graph
 ```
 
+The server sends `Settings` once, so the client knows the time limit, and answers a proposal it
+will not apply with `Refusal`.
+
 ## Why this shape
 
 | Need of the project | Answer |

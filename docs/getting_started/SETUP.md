@@ -41,4 +41,13 @@ python -m tools check
 Every test is marked `small`, `medium` or `large`; it fails after 1, 10 or 120 seconds
 (`tests/conftest.py`).
 
-Running the game is added here with the command line (`SESSION`, phase S3).
+## Run the game
+
+Without the development tools, `pip install -e .` is enough. Then, in two terminals:
+
+```
+tcpgame serve
+tcpgame connect
+```
+
+The [tutorial](../../tutorial.md) lists every switch and walks through the demo cases.

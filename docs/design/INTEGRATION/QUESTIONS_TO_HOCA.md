@@ -32,3 +32,10 @@ write it into the topic named and delete the question here.
 8. **An impossible packet closes the receiver's window and the receiver stays silent. Does the
    error stay pending while the sender sends window updates?** *Assumed:* yes, until the receiver
    sends a packet or declares ERROR. *Topic:* GAME_RULES.
+
+## Zero window probe
+
+9. **The receiver refuses a probe byte and keeps rwnd 0. May the sender probe with the same `seq`
+   again?** Real TCP does, but no three duplicate acks have arrived.
+   *Assumed:* no; the probe byte counts as sent, so the next packet starts one byte later.
+   *Topic:* PROTOCOL.

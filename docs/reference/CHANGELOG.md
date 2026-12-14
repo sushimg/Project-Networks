@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-14 — docs: Added tutorials in English and Turkish, the course report and slide decks (`tutorial.md`, `docs/guides/`).
 - 2026-12-14 — console: Fixed `history`, which listed cancelled packets until the next prompt (`human_player.py`).
 - 2026-12-14 — net: Fixed a huge time limit from the peer or the command line (`message_codec.py`, `command_line.py`).
 - 2026-12-14 — game: Fixed the turn after a missed impossible packet, which could charge the wrong side (`rules_referee.py`).
