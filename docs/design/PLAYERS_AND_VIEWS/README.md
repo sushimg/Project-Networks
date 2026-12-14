@@ -3,7 +3,7 @@
 **Status:** Open — contracts built, area not started
 **About:** The human and machine players, the text screen, the log and the packet flow graph.
 **Modules:** source/tcpgame/players, source/tcpgame/console, source/tcpgame/timeline
-**Owner:** unclaimed
+**Owner:** Murat Kayra Pamukçu
 
 ## Problem
 

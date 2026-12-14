@@ -3,7 +3,7 @@
 **Status:** Open — contracts built, area not started
 **About:** The TCP-like rules: which values a side may send next, and why a packet is impossible.
 **Modules:** source/tcpgame/protocol
-**Owner:** unclaimed
+**Owner:** Samed Can Canbeyli
 
 ## Problem
 

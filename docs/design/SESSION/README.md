@@ -3,7 +3,7 @@
 **Status:** Open — contracts built, area not started
 **About:** The TCP connection, the message format, the event order, the timer and the command line.
 **Modules:** source/tcpgame/session, source/tcpgame/net, source/tcpgame/app
-**Owner:** unclaimed
+**Owner:** Başar Metin
 
 ## Problem
 
