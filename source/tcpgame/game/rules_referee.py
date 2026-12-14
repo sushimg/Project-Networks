@@ -110,7 +110,7 @@ class RulesReferee(Referee):
         if suspect_index is None and self._validator.violations(public.history, transmission):
             suspect_index = len(public.history)
 
-        obliged, may_act = self._next_turn(history, event.side)
+        obliged, may_act = self._next_turn(self._turn_basis(history, suspect_index), event.side)
         next_public = replace(
             public,
             history=history,
@@ -190,6 +190,23 @@ class RulesReferee(Referee):
         if peer_constraints.is_blocked and not sender_constraints.is_blocked:
             return sender, frozenset({sender, peer})
         return peer, frozenset({peer})
+
+    def _turn_basis(
+        self,
+        history: Sequence[Transmission],
+        suspect_index: int | None,
+    ) -> Sequence[Transmission]:
+        """Returns the packets that decide the turn after the last one of ``history``.
+
+        Once the peer has answered a missed impossible packet, the numbers that packet claimed
+        must not make its sender look window blocked: the sender moves next, with ERROR or a
+        packet.
+        """
+        if suspect_index is None or history[-1].sender is history[suspect_index].sender:
+            return history
+        culprit = history[suspect_index].sender
+        later = history[suspect_index:]
+        return (*history[:suspect_index], *(item for item in later if item.sender is not culprit))
 
     def _peer_has_replied(
         self,

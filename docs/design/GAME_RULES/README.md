@@ -66,6 +66,10 @@ had. The suspect's sender may therefore send again. It is obliged too, except wh
 blocked side in a window update turn: then the side that closed the window stays obliged, because
 the blocked side may have no legal packet at all. `Ruling.cancelled` lists what was removed, for the screen and the graph.
 
+While a missed impossible packet is pending and the peer has answered it, the turn is judged
+without that packet and the later ones of its sender. Its wild `seq` or `length` would otherwise
+make the sender look window blocked, and the peer would be asked to move twice.
+
 The two refusals are checked first and depend only on what both players can see. A refusal that
 depended on `suspect_index` would tell a player that their own packet was impossible, which the
 assignment forbids. They also stop a side that closes the window with an impossible packet from

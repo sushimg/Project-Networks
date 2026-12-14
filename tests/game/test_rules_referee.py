@@ -26,6 +26,7 @@ from tcpgame.game import (
     Score,
 )
 from tcpgame.protocol import Packet, SendConstraints, Side, TcpGameError, Transmission
+from tests.support.match_table import real_referee
 from tests.support.scripted_analyzer import ScriptedAnalyzer
 from tests.support.scripted_validator import ScriptedValidator
 
@@ -456,3 +457,40 @@ def test_rules_referee_restores_the_window_turn_after_cancelling_a_probe(closer:
 
     assert outcome.state.public.obliged is closer
     assert outcome.state.public.may_act == frozenset({closer, blocked})
+
+
+def _after_a_missed_packet(bad: Packet, reply: Packet) -> MatchState:
+    """Plays one exchange, then ``bad`` from the client and the server's ``reply``."""
+    referee = real_referee()
+    return _apply_events(
+        referee,
+        (
+            PacketSent(Side.CLIENT, K_VALID_PACKET),
+            PacketSent(Side.SERVER, Packet(seq=0, ack=10, rwnd=100, length=20)),
+            PacketSent(Side.CLIENT, bad),
+            PacketSent(Side.SERVER, reply),
+        ),
+    )
+
+
+@pytest.mark.small
+@pytest.mark.parametrize(
+    "bad",
+    [Packet(500, 20, 100, 10), Packet(10, 20, 100, 200)],
+    ids=["seq-jump", "too-long"],
+)
+def test_rules_referee_gives_the_turn_back_after_a_missed_impossible_packet(bad: Packet) -> None:
+    """Checks that the impossible packet itself never makes its sender look window blocked."""
+    state = _after_a_missed_packet(bad, Packet(seq=20, ack=10, rwnd=100, length=10))
+
+    assert state.public.obliged is Side.CLIENT
+    assert state.public.may_act == frozenset({Side.CLIENT})
+
+
+@pytest.mark.small
+def test_rules_referee_keeps_the_window_turn_when_the_missing_reply_closes_it() -> None:
+    """Checks that a real rwnd 0 in the reply still obliges the replying side."""
+    state = _after_a_missed_packet(Packet(500, 20, 100, 10), Packet(20, 10, 0, 10))
+
+    assert state.public.obliged is Side.SERVER
+    assert state.public.may_act == frozenset({Side.SERVER, Side.CLIENT})

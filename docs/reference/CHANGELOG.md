@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-14 — game: Fixed the turn after a missed impossible packet, which could charge the wrong side (`rules_referee.py`).
 - 2026-12-14 — integration: Added a test for each demo case in each graded mode, closing B-11 (`tests/integration/`).
 - 2026-12-14 — app: Added the `tcpgame serve` and `connect` commands, closing B-7 (`source/tcpgame/app/`).
 - 2026-12-14 — timeline: Added the packet flow graph, saved as PNG and shown live, closing B-10 (`source/tcpgame/timeline/`).
