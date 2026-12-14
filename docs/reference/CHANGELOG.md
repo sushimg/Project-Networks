@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-14 — protocol: Added Go-Back-N send constraints and the five validity rules, closing B-1 and B-2 (`source/tcpgame/protocol/`).
 - 2026-12-14 — game: Fixed the turn after a cancellation, which could oblige a blocked side with no legal packet (`rules_referee.py`).
 - 2026-12-05 — game: Implemented deterministic turns, scoring and cancellation (`RulesReferee`).
 - 2026-11-30 — repo: Described the conda and virtual environment installs and what each file installs (`README.md`).

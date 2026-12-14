@@ -1,6 +1,6 @@
 # Protocol: what a packet may contain
 
-**Status:** Open — contracts built, area not started
+**Status:** Shipped — 2026-12-14
 **About:** The TCP-like rules: which values a side may send next, and why a packet is impossible.
 **Modules:** source/tcpgame/protocol
 **Owner:** Samed Can Canbeyli
@@ -53,9 +53,12 @@ one), the last ack seen from R and how often in a row it was seen.
 - A packet of S sets `snd_next = seq + length` and raises `snd_max`.
 - A packet of R with a new ack value resets the count to 1; the same value adds 1.
 - A packet of R with `ack > snd_next` sets `snd_next = ack`.
-- When the count reaches 4 (three duplicates) and `ack < snd_max`, set `snd_next = ack` and reset
-  the count to 1. Another three duplicates trigger again, so a lost retransmission cannot stall
-  the connection; there is no timeout to do it.
+- A repeat adds to the count only while `ack < snd_max`: an ack repeated with nothing in flight is
+  a window update, not a duplicate. Without this, the count could pass 4 while there was nothing
+  to resend and retransmission would never start.
+- When the count reaches 4 (three duplicates), set `snd_next = ack` and reset the count to 1.
+  Another three duplicates trigger again, so a lost retransmission cannot stall the connection;
+  there is no timeout to do it.
 
 So S has exactly one legal `seq` at any moment: retransmission starts neither earlier nor later
 than the third duplicate. After going back, S resends in order from there; segment lengths may
@@ -78,11 +81,12 @@ otherwise 0.
 
 `violations` returns every broken rule, not the first one: the report and the logs show all.
 
-### Suggested shape
+### Shape
 
-One class per rule behind `ValidityRule.check(candidate, constraints) -> Violation | None`; one
-analyzer class; one validator class that takes the analyzer and the rules through its
-constructor. Names and files are yours.
+One class per rule behind `ValidityRule.check(packet, constraints) -> Violation | None`, listed
+in `K_VALIDITY_RULES`; `HistoryConnectionAnalyzer`; and `RuleBasedValidator`, which takes the
+analyzer and the rules through its constructor. The package
+[README](../../../source/tcpgame/protocol/README.md) names the entry points.
 
 ### Done when
 
@@ -102,8 +106,8 @@ constructor. Names and files are yours.
 
 | Id | Phase | State |
 | --- | --- | --- |
-| C1 | Send constraints, including Go-Back-N and the window | planned |
-| C2 | Validity rules and the validator | planned |
+| C1 | Send constraints, including Go-Back-N and the window | built |
+| C2 | Validity rules and the validator | built |
 
 ## Open questions
 
