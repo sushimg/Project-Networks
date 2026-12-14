@@ -51,6 +51,7 @@ def test_connect_takes_the_machine_switches() -> None:
         ["connect", "--port", "0"],
         ["serve", "--time-limit", "0"],
         ["serve", "--time-limit", "nan"],
+        ["serve", "--time-limit", "1e12"],
         ["connect", "--wait", "-1"],
         ["connect", "--time-limit", "5"],
         ["serve", "--player", "robot"],

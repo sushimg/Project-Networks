@@ -13,7 +13,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from tcpgame.app.options import Options
-from tcpgame.protocol import Side
+from tcpgame.protocol import K_FIELD_LIMIT, Side
 
 K_DEFAULT_HOST = "127.0.0.1"
 K_DEFAULT_PORT = 5000
@@ -31,7 +31,7 @@ def parse_options(arguments: Sequence[str] | None = None) -> Options:
         parser.error(f"--port must be from {lowest_port} to 65535")
     time_limit = getattr(values, "time_limit", K_DEFAULT_TIME_LIMIT)
     wait = getattr(values, "wait", K_DEFAULT_WAIT)
-    if not (math.isfinite(time_limit) and time_limit > 0):
+    if not 0 < time_limit <= K_FIELD_LIMIT:
         parser.error("--time-limit must be a positive number of seconds")
     if not (math.isfinite(wait) and wait >= 0):
         parser.error("--wait must be zero or more seconds")

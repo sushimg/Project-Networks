@@ -15,12 +15,12 @@ from tcpgame.console.command_parser import K_USAGE, Command, parse_line
 from tcpgame.console.input_error import InputError
 from tcpgame.console.record_formatter import RecordFormatter
 from tcpgame.game import ErrorDeclared, GameEvent, PacketSent, PublicState
-from tcpgame.ports import Player
+from tcpgame.ports import MatchObserver, MatchRecord, Player
 from tcpgame.protocol import Packet, Side
 
 
 @final
-class HumanPlayer(Player):
+class HumanPlayer(Player, MatchObserver):
     """Prompts when a move is wanted and turns the next good line into an event."""
 
     def __init__(
@@ -54,6 +54,11 @@ class HumanPlayer(Player):
                 f"Window update turn ({side.value}): the other side moves next. "
                 "You may type error, send a 1 byte probe, or wait."
             )
+
+    def on_record(self, record: MatchRecord) -> None:
+        """Keeps the newest state, so ``history`` is right out of turn too."""
+        with self._lock:
+            self._state = record.state
 
     def withdraw(self) -> None:
         """Forgets the pending request."""

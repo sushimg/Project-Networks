@@ -8,7 +8,6 @@
 from __future__ import annotations
 
 import json
-import math
 import sys
 from typing import Any, final
 
@@ -16,7 +15,7 @@ from tcpgame.net.event_codec import decode_event, encode_event
 from tcpgame.net.json_fields import read_integer, read_object, read_text
 from tcpgame.net.line_codec import LineCodec
 from tcpgame.ports import Commit, LinkClosed, LinkMessage, Proposal, Refusal, Settings
-from tcpgame.protocol import TcpGameError
+from tcpgame.protocol import K_FIELD_LIMIT, TcpGameError
 
 K_FORMAT_VERSION = 1
 K_MAX_LINE_BYTES = 64 * 1024
@@ -101,6 +100,6 @@ class MessageCodec(LineCodec):
             after_index = read_integer(fields["after_index"], 0, sys.maxsize)
             return Refusal(after_index, read_text(fields["reason"]))
         seconds = fields["time_limit_seconds"]
-        if type(seconds) not in (int, float) or not (math.isfinite(seconds) and seconds > 0):
+        if type(seconds) not in (int, float) or not 0 < seconds <= K_FIELD_LIMIT:
             raise TcpGameError("the time limit is a positive number")
         return Settings(seconds)

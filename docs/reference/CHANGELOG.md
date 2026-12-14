@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 2026-12-14 — console: Fixed `history`, which listed cancelled packets until the next prompt (`human_player.py`).
+- 2026-12-14 — net: Fixed a huge time limit from the peer or the command line (`message_codec.py`, `command_line.py`).
 - 2026-12-14 — game: Fixed the turn after a missed impossible packet, which could charge the wrong side (`rules_referee.py`).
 - 2026-12-14 — integration: Added a test for each demo case in each graded mode, closing B-11 (`tests/integration/`).
 - 2026-12-14 — app: Added the `tcpgame serve` and `connect` commands, closing B-7 (`source/tcpgame/app/`).

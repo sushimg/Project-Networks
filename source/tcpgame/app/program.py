@@ -86,6 +86,7 @@ class Program:
         else:
             human = HumanPlayer(self._output, formatter, lambda: session.end_match())
             player = human
+            observers.insert(0, human)
         if options.side is Side.SERVER:
             session = ServerSession(
                 referee,

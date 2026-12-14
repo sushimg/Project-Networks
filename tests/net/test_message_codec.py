@@ -81,6 +81,8 @@ def _packet(seq: str) -> bytes:
         _line('"type":"settings","time_limit_seconds":0'),
         _line('"type":"settings","time_limit_seconds":NaN'),
         _line('"type":"settings","time_limit_seconds":true'),
+        _line('"type":"settings","time_limit_seconds":1e400'),
+        _line('"type":"settings","time_limit_seconds":1' + "0" * 400),
         _line('"type":"refusal","after_index":-1,"reason":"x"'),
         _line('"type":"refusal","after_index":0,"reason":"a\\u001bb"'),
         _line('"type":"proposal","after_index":0,"event":{"type":"error","side":"mars"}'),

@@ -115,3 +115,26 @@ def test_lines_are_split_however_the_bytes_arrive() -> None:
     os.close(read_end)
 
     assert seen == ["0 0 100 10", "error", "quit", "<end>"]
+
+
+@pytest.mark.small
+def test_history_follows_every_record_not_only_the_last_request() -> None:
+    """Checks that history never lists what a ruling has since cancelled."""
+    written: list[str] = []
+    player = HumanPlayer(written.append, K_FORMATTER, lambda: None)
+    table = MatchTable()
+    table.play(PacketSent(Side.CLIENT, Packet(0, 0, 100, 10)))
+    for record in table.records[Side.CLIENT].records:
+        player.on_record(record)
+    player.handle_line("history")
+    assert "seq=0 ack=0 rwnd=100 len=10" in written[-1]
+
+    table.play(PacketSent(Side.SERVER, Packet(0, 10, 100, 20)))
+    table.play(PacketSent(Side.CLIENT, Packet(999, 20, 100, 10)))
+    table.play(ErrorDeclared(Side.SERVER))
+    for record in table.records[Side.CLIENT].records[1:]:
+        player.on_record(record)
+    player.handle_line("history")
+
+    assert "seq=999" not in written[-1]
+    assert "seq=0 ack=10" in written[-1]
