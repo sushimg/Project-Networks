@@ -82,13 +82,13 @@ pytest are missing and the commit is refused.
 
 Open work is in the [backlog](docs/BACKLOG.md).
 
-| Topic | You build | Demo cases |
-| --- | --- | --- |
-| [PROTOCOL](docs/design/PROTOCOL/README.md) | Which packets are possible, Go-Back-N, the window | 1, 2, 3 |
-| [GAME_RULES](docs/design/GAME_RULES/README.md) | Turns, `ERROR`, scoring, `rwnd = 0` | 4, 5, 6 |
-| [SESSION](docs/design/SESSION/README.md) | Sockets, messages, ordering, timer, command line | all |
-| [PLAYERS_AND_VIEWS](docs/design/PLAYERS_AND_VIEWS/README.md) | Machine player, console, timeline graph | auto mode, graph |
-| [INTEGRATION](docs/design/INTEGRATION/README.md) | Review, end to end tests, submission (reviewer) | all |
+| Topic | Owner | Covers | Demo cases |
+| --- | --- | --- | --- |
+| [PROTOCOL](docs/design/PROTOCOL/README.md) | Samed Can Canbeyli | Which packets are possible, Go-Back-N, the window | 1, 2, 3 |
+| [GAME_RULES](docs/design/GAME_RULES/README.md) | Boran Cem Göksu | Turns, `ERROR`, scoring, `rwnd = 0` | 4, 5, 6 |
+| [SESSION](docs/design/SESSION/README.md) | Başar Metin | Sockets, messages, ordering, timer, command line | all |
+| [PLAYERS_AND_VIEWS](docs/design/PLAYERS_AND_VIEWS/README.md) | Murat Kayra Pamukçu | Machine player, console, timeline graph | auto mode, graph |
+| [INTEGRATION](docs/design/INTEGRATION/README.md) | Mustafa Garip | Review, end to end tests, submission (reviewer) | all |
 
 
 ## How it fits together

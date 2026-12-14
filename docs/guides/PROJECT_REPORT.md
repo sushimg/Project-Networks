@@ -250,13 +250,14 @@ The log both programs wrote, without its time column:
 
 ## 8. Member contributions
 
-The team fills in this section before submission so that it matches what each member did. The
-table gives the topic each member owns and what the commit history records.
+The work is divided by design topic, with one owner each. The table gives the responsibility of
+each member as the design assigns it. It is not a record of who wrote each line; the commit
+history shows who committed each change.
 
-| Member | Topic owned | In the commit history |
-| --- | --- | --- |
-| Mustafa Garip | Integration and review | Repository, interfaces, designs, tools; the code, tests and documents of the protocol, session, net, app, player, console and timeline areas |
-| Boran Cem Göksu | Game rules | The referee and its tests |
-| Samed Can Canbeyli | Protocol | To be completed by the team |
-| Başar Metin | Session and network | To be completed by the team |
-| Murat Kayra Pamukçu | Players and views | To be completed by the team |
+| Member | Design topic | Responsible for | Demo cases |
+| --- | --- | --- | --- |
+| Samed Can Canbeyli | PROTOCOL | `protocol`: send constraints, Go-Back-N, the window and the five validity rules | 1, 2, 3 |
+| Boran Cem Göksu | GAME_RULES | `game`: turns, `ERROR`, scoring, cancellation and `rwnd = 0` | 4, 5, 6 |
+| Başar Metin | SESSION | `session`, `net`, `app`: sockets, message format, event order, timer and command line | all |
+| Murat Kayra Pamukçu | PLAYERS_AND_VIEWS | `players`, `console`, `timeline`: machine player, screen, log and timeline graph | auto mode, graph |
+| Mustafa Garip | INTEGRATION | `ports`, tools and tests: interfaces, review, end to end demo tests and submission | all |

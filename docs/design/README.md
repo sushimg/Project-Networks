@@ -1,12 +1,12 @@
 # Design topics
 
-| Topic | Covers |
-| --- | --- |
-| [PROTOCOL](PROTOCOL/README.md) | Which packets are possible; Go-Back-N and the window |
-| [GAME_RULES](GAME_RULES/README.md) | Turns, ERROR, scoring, rwnd = 0 |
-| [SESSION](SESSION/README.md) | Network, message format, ordering, timer, command line |
-| [PLAYERS_AND_VIEWS](PLAYERS_AND_VIEWS/README.md) | Machine, console, timeline graph |
-| [INTEGRATION](INTEGRATION/README.md) | Review, demo cases, submission (reviewer) |
+| Topic | Owner | Covers |
+| --- | --- | --- |
+| [PROTOCOL](PROTOCOL/README.md) | Samed Can Canbeyli | Which packets are possible; Go-Back-N and the window |
+| [GAME_RULES](GAME_RULES/README.md) | Boran Cem Göksu | Turns, ERROR, scoring, rwnd = 0 |
+| [SESSION](SESSION/README.md) | Başar Metin | Network, message format, ordering, timer, command line |
+| [PLAYERS_AND_VIEWS](PLAYERS_AND_VIEWS/README.md) | Murat Kayra Pamukçu | Machine, console, timeline graph |
+| [INTEGRATION](INTEGRATION/README.md) | Mustafa Garip | Review, demo cases, submission (reviewer) |
 
 ## Taking a topic
 
