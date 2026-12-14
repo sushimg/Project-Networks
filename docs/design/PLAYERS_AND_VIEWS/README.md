@@ -1,6 +1,6 @@
 # Players and views: machine, console, timeline
 
-**Status:** Open — V1 and V2 built; V3 left
+**Status:** Shipped — 2026-12-14
 **About:** The human and machine players, the text screen, the log and the packet flow graph.
 **Modules:** source/tcpgame/players, source/tcpgame/console, source/tcpgame/timeline
 **Owner:** Murat Kayra Pamukçu
@@ -58,8 +58,10 @@ per event.
 - Retransmissions and duplicate acks are highlighted.
 - When a ruling cancels packets, their arrows turn dashed and grey, and the ruling and new score
   are written at that point.
-- Saved as PNG after every record; `--show-graph` opens a window that updates during the match.
-- Long matches stay readable: the figure grows with the number of events.
+- Saved as PNG after every record, on a thread of its own so drawing never delays the response
+  timer. `--show-graph` opens a window that updates during the match.
+- Long matches stay readable: the figure grows with the number of events. A saved picture holds
+  the newest 300 rows and the window the newest 18; the title says how many are left out.
 
 Separate the layout (records to a list of arrows and notes, tested without Matplotlib) from the
 drawing.
@@ -83,8 +85,8 @@ cases.
 | --- | --- | --- |
 | V1 | Machine player | built |
 | V2 | Human player, screen and log | built |
-| V3 | Timeline graph and live window | planned |
+| V3 | Timeline graph and live window | built |
 
 ## Open questions
 
-- The live window and the main thread: see the open question in `SESSION`.
+None.

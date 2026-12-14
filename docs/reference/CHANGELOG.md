@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-14 — timeline: Added the packet flow graph, saved as PNG and shown live, closing B-10 (`source/tcpgame/timeline/`).
 - 2026-12-14 — console: Added the human player, the text screen and the match log, closing B-9 (`source/tcpgame/console/`).
 - 2026-12-14 — players: Added the machine player with its two switches, closing B-8 (`source/tcpgame/players/`).
 - 2026-12-14 — session: Added the server and client loops, response timer and state digest, closing B-6 (`source/tcpgame/session/`).
