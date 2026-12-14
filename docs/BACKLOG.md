@@ -14,7 +14,6 @@ Next ID: B-14
 | ID | Pri | State | Title | Done when |
 | --- | --- | --- | --- | --- |
 | B-7 | P2 | open | SESSION: composition root and command line (phase S3) | two terminals play a match on localhost |
-| B-8 | P1 | open | PLAYERS_AND_VIEWS: machine player (phase V1) | 1,000 switched-off turns are valid and every trap is not |
 | B-9 | P1 | open | PLAYERS_AND_VIEWS: human player, screen and log (phase V2) | the parser table test passes and no validity is shown early |
 | B-10 | P1 | open | PLAYERS_AND_VIEWS: timeline graph and live window (phase V3) | the lecture example graph shows the retransmission |
 | B-11 | P2 | open | INTEGRATION: end to end demo case tests (phase I2) | six cases pass in their modes |

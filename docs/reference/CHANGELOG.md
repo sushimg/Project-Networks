@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-14 — players: Added the machine player with its two switches, closing B-8 (`source/tcpgame/players/`).
 - 2026-12-14 — session: Added the server and client loops, response timer and state digest, closing B-6 (`source/tcpgame/session/`).
 - 2026-12-14 — net: Added the JSON codec and TCP peer link, closing B-5 (`source/tcpgame/net/`).
 - 2026-12-14 — ports: Added `Refusal` and `Settings` and gave `Proposal` an `after_index` (`link_message.py`).

@@ -1,6 +1,6 @@
 # Players and views: machine, console, timeline
 
-**Status:** Open — contracts built, area not started
+**Status:** Open — V1 built; V2 and V3 left
 **About:** The human and machine players, the text screen, the log and the packet flow graph.
 **Modules:** source/tcpgame/players, source/tcpgame/console, source/tcpgame/timeline
 **Owner:** Murat Kayra Pamukçu
@@ -80,7 +80,7 @@ cases.
 
 | Id | Phase | State |
 | --- | --- | --- |
-| V1 | Machine player | planned |
+| V1 | Machine player | built |
 | V2 | Human player, screen and log | planned |
 | V3 | Timeline graph and live window | planned |
 
