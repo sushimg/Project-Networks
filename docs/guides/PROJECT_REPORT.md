@@ -250,14 +250,10 @@ The log both programs wrote, without its time column:
 
 ## 8. Member contributions
 
-The work is divided by design topic, with one owner each. The table gives the responsibility of
-each member as the design assigns it. It is not a record of who wrote each line; the commit
-history shows who committed each change.
-
-| Member | Design topic | Responsible for | Demo cases |
-| --- | --- | --- | --- |
-| Samed Can Canbeyli | Protocol | `protocol`: send constraints, Go-Back-N, the window and the five validity rules | 1, 2, 3 |
-| Boran Cem Göksu | Game rules | `game`: turns, `ERROR`, scoring, cancellation and `rwnd = 0` | 4, 5, 6 |
-| Başar Metin | Session | `session`, `net`, `app`: sockets, message format, event order, timer and command line | all |
-| Murat Kayra Pamukçu | Players and views | `players`, `console`, `timeline`: machine player, screen, log and timeline graph | auto mode, graph |
-| Mustafa Garip | Integration | `ports`, tools and tests: interfaces, review, end to end demo tests and submission | all |
+| Member | Design topic | Responsible for |
+| --- | --- | --- |
+| Samed Can Canbeyli | Protocol | `protocol`: send constraints, Go-Back-N, the window and the five validity rules |
+| Boran Cem Göksu | Game rules | `game`: turns, `ERROR`, scoring, cancellation and `rwnd = 0` |
+| Başar Metin | Session | `session`, `net`, `app`: sockets, message format, event order, timer and command line |
+| Murat Kayra Pamukçu | Players and views | `players`, `console`, `timeline`: machine player, screen, log and timeline graph |
+| Mustafa Garip | Integration | `ports`, tools and tests: interfaces, review, end to end demo tests and submission |
