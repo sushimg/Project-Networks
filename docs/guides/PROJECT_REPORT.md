@@ -256,8 +256,8 @@ history shows who committed each change.
 
 | Member | Design topic | Responsible for | Demo cases |
 | --- | --- | --- | --- |
-| Samed Can Canbeyli | PROTOCOL | `protocol`: send constraints, Go-Back-N, the window and the five validity rules | 1, 2, 3 |
-| Boran Cem Göksu | GAME_RULES | `game`: turns, `ERROR`, scoring, cancellation and `rwnd = 0` | 4, 5, 6 |
-| Başar Metin | SESSION | `session`, `net`, `app`: sockets, message format, event order, timer and command line | all |
-| Murat Kayra Pamukçu | PLAYERS_AND_VIEWS | `players`, `console`, `timeline`: machine player, screen, log and timeline graph | auto mode, graph |
-| Mustafa Garip | INTEGRATION | `ports`, tools and tests: interfaces, review, end to end demo tests and submission | all |
+| Samed Can Canbeyli | Protocol | `protocol`: send constraints, Go-Back-N, the window and the five validity rules | 1, 2, 3 |
+| Boran Cem Göksu | Game rules | `game`: turns, `ERROR`, scoring, cancellation and `rwnd = 0` | 4, 5, 6 |
+| Başar Metin | Session | `session`, `net`, `app`: sockets, message format, event order, timer and command line | all |
+| Murat Kayra Pamukçu | Players and views | `players`, `console`, `timeline`: machine player, screen, log and timeline graph | auto mode, graph |
+| Mustafa Garip | Integration | `ports`, tools and tests: interfaces, review, end to end demo tests and submission | all |
