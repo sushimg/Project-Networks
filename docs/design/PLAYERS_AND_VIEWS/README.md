@@ -1,6 +1,6 @@
 # Players and views: machine, console, timeline
 
-**Status:** Open — V1 built; V2 and V3 left
+**Status:** Open — V1 and V2 built; V3 left
 **About:** The human and machine players, the text screen, the log and the packet flow graph.
 **Modules:** source/tcpgame/players, source/tcpgame/console, source/tcpgame/timeline
 **Owner:** Murat Kayra Pamukçu
@@ -40,13 +40,14 @@ When the machine is in `may_act` but not `obliged`, it only declares ERROR or st
 
 ### Console
 
-- `HumanPlayer` accepts `seq ack rwnd length`, `error` or `quit`. A bad line is explained and
-  asked again. `input()` cannot be cancelled, so one reader thread lives for the whole program and
+- `HumanPlayer` accepts `seq ack rwnd length`, `error`, `history`, `help` or `quit`. A bad line
+  is explained and asked again. `quit` works out of turn. `input()` cannot be cancelled, so one reader thread lives for the whole program and
   lines typed while no move is requested are discarded.
 - The screen shows the last packets, the score, who must move and, after a ruling, what happened.
   It shows the time limit where it is known (see `SESSION`). It never shows validity earlier, not
-  even for the player's own packet.
-- A second observer writes a log file under `out/` for the report.
+  even for the player's own packet. Once a ruling has cancelled the impossible packet, it prints
+  the rules that packet broke.
+- A second observer writes `out/match-<side>.log` for the report.
 
 ### Timeline graph
 
@@ -81,7 +82,7 @@ cases.
 | Id | Phase | State |
 | --- | --- | --- |
 | V1 | Machine player | built |
-| V2 | Human player, screen and log | planned |
+| V2 | Human player, screen and log | built |
 | V3 | Timeline graph and live window | planned |
 
 ## Open questions
