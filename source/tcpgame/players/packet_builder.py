@@ -10,6 +10,7 @@ from __future__ import annotations
 import random
 from typing import final
 
+from tcpgame.players.packet_source import PacketSource
 from tcpgame.protocol import Packet, SendConstraints
 
 K_PRETEND_PROBABILITY = 0.15
@@ -20,7 +21,7 @@ K_LONGEST_SEGMENT = 20
 
 
 @final
-class PacketBuilder:
+class PacketBuilder(PacketSource):
     """Chooses random legal values, and sometimes pretends a packet was lost."""
 
     def __init__(self, generator: random.Random, pretends: bool) -> None:

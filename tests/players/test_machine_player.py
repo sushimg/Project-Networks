@@ -28,7 +28,10 @@ K_VALIDATOR = RuleBasedValidator(K_ANALYZER)
 
 def _machine(seed: int, sets_traps: bool, pretends: bool) -> MachinePlayer:
     """Builds a machine with a fixed seed."""
-    return MachinePlayer(K_ANALYZER, K_VALIDATOR, random.Random(seed), sets_traps, pretends)
+    generator = random.Random(seed)
+    return MachinePlayer(
+        K_ANALYZER, K_VALIDATOR, generator, PacketBuilder(generator, pretends), sets_traps
+    )
 
 
 def _play(turns: int, seed: int, sets_traps: bool, pretends: bool) -> list[GameEvent]:

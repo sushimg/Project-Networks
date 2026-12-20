@@ -56,6 +56,7 @@ Makine iki programdan biri olabilir. İlk hamleyi her zaman istemci yapar.
 | `--time-limit 60` | Cevap süresi, saniye (yalnız `serve`) |
 | `--player machine` | Bu tarafı program oynar |
 | `--no-traps`, `--no-pretend` | Makine tuzak kurmaz, kayıp taklidi yapmaz |
+| `--max-length 10` | Demo makinesi: `min(10, boş pencere)` gönderir, rwnd 100 kalır (`--player machine --no-pretend` ister) |
 | `--seed 1` | Makine her çalıştırmada aynı hamleleri yapar |
 | `--show-graph` | Zaman çizelgesini canlı çizen pencere |
 | `--graph YOL`, `--log YOL` | Varsayılan `out/game-<taraf>.png` ve `out/match-<taraf>.log` |
@@ -201,6 +202,23 @@ Son skor: sunucu -2, istemci 0.
 | `190 152 100 1` | bir paket | pencere açılır, makine devam eder |
 
 Gerçek demoda paketleri hoca söyler; değerleri 4. bölümdeki tabloyla hesapla.
+
+### Demo makinesi
+
+Hocanın makinesi yukarıdaki `--seed 1` makinesinden daha basittir: sırayla gelen her paketi kabul
+eder, `rwnd` değerini 100'de tutar ve `min(en uzun uzunluk, boş pencere)` bayt gönderir. Pencere
+kapalıysa hiçbir şey göndermez. En uzun uzunluğu sıranda söylerler:
+
+```
+tcpgame serve --port 5000 --player machine --no-traps --no-pretend --max-length 10 --time-limit 10 --graph out/auto-server.png --log out/auto-server.log
+tcpgame connect --port 5000 --graph out/auto-client.png --log out/auto-client.log
+```
+
+İki oyunculu çift için `--port 5001` ve başka dosya adları kullan; yoksa iki çift birbirinin
+grafiğini ve günlüğünü ezer. `--max-length` değişince iki auto programını da yeniden başlat.
+Makinenin `seq ack rwnd len` paketine cevabı sabittir: `seq` kendi sıradaki baytı, `ack` senin
+`seq + len` değerin, `rwnd` 100 ve `len` = `min(en uzun uzunluk, senin ack + senin rwnd - onun seq)`.
+`rwnd 0` ile pencereyi kapatırsan makine susar, sıra sendedir; 10 sn geçerse puanı sen kaybedersin.
 
 ## 8. Zaman çizelgesini oku
 

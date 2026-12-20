@@ -35,6 +35,11 @@ def parse_options(arguments: Sequence[str] | None = None) -> Options:
         parser.error("--time-limit must be a positive number of seconds")
     if not (math.isfinite(wait) and wait >= 0):
         parser.error("--wait must be zero or more seconds")
+    if values.max_length is not None:
+        if not 1 <= values.max_length <= K_FIELD_LIMIT:
+            parser.error("--max-length must be a positive whole number")
+        if values.player != "machine" or not values.no_pretend:
+            parser.error("--max-length needs --player machine and --no-pretend")
     return Options(
         side=side,
         host=values.host,
@@ -42,6 +47,7 @@ def parse_options(arguments: Sequence[str] | None = None) -> Options:
         is_machine=values.player == "machine",
         sets_traps=not values.no_traps,
         pretends=not values.no_pretend,
+        longest_length=values.max_length,
         seed=values.seed,
         graph_path=values.graph or Path("out") / f"game-{side.value}.png",
         log_path=values.log or Path("out") / f"match-{side.value}.log",
@@ -62,6 +68,11 @@ def _build_parser() -> argparse.ArgumentParser:
         "--no-traps", action="store_true", help="machine sends no impossible packet"
     )
     shared.add_argument("--no-pretend", action="store_true", help="machine pretends no loss")
+    shared.add_argument(
+        "--max-length",
+        type=int,
+        help="demo machine: longest packet; it sends min(this, free window), rwnd stays 100",
+    )
     shared.add_argument("--seed", type=int, help="make the machine's moves repeatable")
     shared.add_argument("--graph", type=Path, help="PNG file (default out/game-<side>.png)")
     shared.add_argument("--log", type=Path, help="log file (default out/match-<side>.log)")

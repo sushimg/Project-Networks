@@ -12,7 +12,7 @@ import random
 import pytest
 
 from tcpgame.game import ErrorDeclared, PacketSent, RulingKind, Score
-from tcpgame.players import MachinePlayer
+from tcpgame.players import MachinePlayer, PacketBuilder
 from tcpgame.protocol import (
     HistoryConnectionAnalyzer,
     Packet,
@@ -27,12 +27,13 @@ K_ANALYZER = HistoryConnectionAnalyzer()
 
 def _table() -> MatchTable:
     """Seats the machine as the server and the test as the human client."""
+    generator = random.Random(11)
     machine = MachinePlayer(
         K_ANALYZER,
         RuleBasedValidator(K_ANALYZER),
-        random.Random(11),
+        generator,
+        PacketBuilder(generator, pretends=False),
         sets_traps=False,
-        pretends=False,
     )
     return MatchTable(server_player=machine)
 

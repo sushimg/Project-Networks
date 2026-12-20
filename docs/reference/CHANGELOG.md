@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-20 — players: Added `--max-length N`, the demo machine with fixed answers; `MachinePlayer` takes its packet source as an argument (`capped_packet_builder.py`, `machine_player.py`, `program.py`).
 - 2026-12-14 — docs: Added tutorials in English and Turkish, the course report and slide decks (`tutorial.md`, `docs/guides/`).
 - 2026-12-14 — console: Fixed `history`, which listed cancelled packets until the next prompt (`human_player.py`).
 - 2026-12-14 — net: Fixed a huge time limit from the peer or the command line (`message_codec.py`, `command_line.py`).

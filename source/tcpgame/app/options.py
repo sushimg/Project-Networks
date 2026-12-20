@@ -25,6 +25,8 @@ class Options:
     is_machine: bool
     sets_traps: bool
     pretends: bool
+    longest_length: int | None
+    """The demo machine's longest packet; None for the random machine."""
     seed: int | None
     graph_path: Path
     log_path: Path

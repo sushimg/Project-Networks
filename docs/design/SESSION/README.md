@@ -95,7 +95,7 @@ list sorted by that value: a `frozenset` has no stable order between two process
 ```
 tcpgame serve   --port 5000 --player human|machine --time-limit 60
 tcpgame connect --host 127.0.0.1 --port 5000 --player human|machine --wait 10
-common:         --host --no-traps --no-pretend --seed N --graph PATH --log PATH --show-graph --verbose
+common:         --host --no-traps --no-pretend --max-length N --seed N --graph PATH --log PATH --show-graph --verbose
 ```
 
 Defaults: host `127.0.0.1`, port 5000, `--player human`, 60 s, a random seed, graph
@@ -107,7 +107,8 @@ With `--show-graph` the session runs on a second thread and the window on the ma
 Ctrl+C ends the match for both programs; a second stops at once.
 
 Two-player mode is both programs with `--player human`; auto mode gives one of them `machine`.
-The two machine switches apply to the machine player.
+The two machine switches and `--max-length` apply to the machine player; `--max-length` needs
+`--no-pretend`, and the parser refuses it otherwise.
 
 ### Done when
 

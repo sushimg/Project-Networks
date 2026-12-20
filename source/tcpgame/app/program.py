@@ -27,7 +27,7 @@ from tcpgame.console import (
 )
 from tcpgame.game import RulesReferee
 from tcpgame.net import MessageCodec, TcpPeerLink, accept_one, connect, listen
-from tcpgame.players import MachinePlayer
+from tcpgame.players import CappedPacketBuilder, MachinePlayer, PacketBuilder, PacketSource
 from tcpgame.ports import MatchObserver, Player
 from tcpgame.protocol import (
     HistoryConnectionAnalyzer,
@@ -76,12 +76,13 @@ class Program:
         human: HumanPlayer | None = None
         player: Player
         if options.is_machine:
+            generator = random.Random(options.seed)
             player = MachinePlayer(
                 analyzer,
                 validator,
-                random.Random(options.seed),
+                generator,
+                self._packet_source(generator),
                 options.sets_traps,
-                options.pretends,
             )
         else:
             human = HumanPlayer(self._output, formatter, lambda: session.end_match())
@@ -138,9 +139,23 @@ class Program:
         if options.is_machine:
             traps = "on" if options.sets_traps else "off"
             pretend = "on" if options.pretends else "off"
-            self._output(f"Machine traps {traps}, pretending {pretend}. Ctrl+C ends the match.")
+            longest = (
+                ""
+                if options.longest_length is None
+                else f", longest packet {options.longest_length}"
+            )
+            self._output(
+                f"Machine traps {traps}, pretending {pretend}{longest}. Ctrl+C ends the match."
+            )
         else:
             self._output("Type help for the commands, quit to end the match.")
+
+    def _packet_source(self, generator: random.Random) -> PacketSource:
+        """Returns the demo builder when a longest length was set, else the random one."""
+        options = self._options
+        if options.longest_length is not None:
+            return CappedPacketBuilder(options.longest_length)
+        return PacketBuilder(generator, options.pretends)
 
     def _open_window(self, renderer: GraphRenderer) -> LiveWindow | None:
         """Returns the live window when asked for and possible."""

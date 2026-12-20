@@ -30,6 +30,12 @@ declare ERROR. This catches every impossible packet, as the demo requires.
 `ack_choices`; `rwnd` random between `low = max(min_rwnd(ack), 50)` and `max(low, 100)`;
 `length` random from 1 to `min(max_length, 20)`.
 
+**Demo setting** (`--max-length N`, needs `--no-pretend`): `CappedPacketBuilder` replaces the
+random builder behind the `PacketSource` interface. `ack` is the highest of `ack_choices`, `rwnd`
+stays 100 (never below `min_rwnd`), `length` is `min(N, max_length)`, and it returns nothing while
+`is_blocked`. The instructor's machine of the demo works this way, so the same handout gives the
+same answers every run.
+
 **Pretending** (probability 0.15, off with `--no-pretend`): repeat the previous ack when there is
 something newer to acknowledge.
 

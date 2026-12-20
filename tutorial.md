@@ -56,6 +56,7 @@ Either program can be the machine. The client always moves first.
 | `--time-limit 60` | Seconds to answer (`serve` only) |
 | `--player machine` | The program plays this side |
 | `--no-traps`, `--no-pretend` | The machine never cheats, never pretends a loss |
+| `--max-length 10` | The demo machine: sends `min(10, free window)`, rwnd stays 100 (needs `--player machine --no-pretend`) |
 | `--seed 1` | The machine makes the same moves every run |
 | `--show-graph` | A window that draws the timeline live |
 | `--graph PATH`, `--log PATH` | Default `out/game-<side>.png` and `out/match-<side>.log` |
@@ -201,6 +202,24 @@ With `--seed 1` the machine answers as below. You type only the client's lines.
 | `190 152 100 1` | a packet | the window reopens and the machine resumes |
 
 In the live demo the instructor chooses the packets, so compute them with the table in section 4.
+
+### The demo machine
+
+The instructor's machine is simpler than the `--seed 1` one above: it takes every packet that
+arrives in order, keeps `rwnd` at 100, and sends `min(longest length, free window)` bytes. With
+a closed window it sends nothing. The longest length is given at your slot:
+
+```
+tcpgame serve --port 5000 --player machine --no-traps --no-pretend --max-length 10 --time-limit 10 --graph out/auto-server.png --log out/auto-server.log
+tcpgame connect --port 5000 --graph out/auto-client.png --log out/auto-client.log
+```
+
+For the two-player pair use `--port 5001` and other file names, or both pairs overwrite each
+other's graph and log. After a new `--max-length`, restart both auto programs. The machine's
+answer to your `seq ack rwnd len` is then fixed: `seq` is its next byte, `ack` is your `seq + len`,
+`rwnd` is 100 and `len` is `min(longest length, your ack + your rwnd - its seq)`.
+When you close the window with `rwnd 0` it stays silent and you must move; you lose the point if
+the 10 s pass.
 
 ## 8. Read the timeline graph
 

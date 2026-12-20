@@ -144,6 +144,10 @@ than the free window.
 **Traps** (15% of packets, off with `--no-traps`): it changes exactly one field to a value the
 rules forbid, so a trap is always impossible and never merely unusual.
 
+**Demo setting** (`--max-length N`, with `--no-pretend`): the machine takes every packet that
+arrives in order, keeps `rwnd` at 100 and sends `min(N, free window)` bytes. With a closed window
+it sends nothing, and the side that closed it must move.
+
 `--seed N` repeats the same moves. In the closed window turn, if the machine is the blocked side
 it only declares `ERROR` or waits.
 

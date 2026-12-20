@@ -43,6 +43,34 @@ def test_connect_takes_the_machine_switches() -> None:
 
 
 @pytest.mark.small
+def test_the_demo_machine_takes_its_longest_packet() -> None:
+    """Checks the setting the instructor gives at the slot."""
+    options = parse_options(
+        ["serve", "--player", "machine", "--no-traps", "--no-pretend", "--max-length", "15"]
+    )
+
+    assert options.longest_length == 15
+    assert parse_options(["serve"]).longest_length is None
+
+
+@pytest.mark.small
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        ["serve", "--max-length", "10"],
+        ["serve", "--player", "machine", "--max-length", "10"],
+        ["serve", "--player", "machine", "--no-pretend", "--max-length", "0"],
+        ["serve", "--player", "machine", "--no-pretend", "--max-length", "-3"],
+        ["serve", "--player", "machine", "--no-pretend", "--max-length", "ten"],
+    ],
+)
+def test_a_longest_packet_needs_the_machine_without_pretending(arguments: list[str]) -> None:
+    """Checks that a setting the machine would ignore is refused, not dropped."""
+    with pytest.raises(SystemExit):
+        parse_options(arguments)
+
+
+@pytest.mark.small
 @pytest.mark.parametrize(
     "arguments",
     [

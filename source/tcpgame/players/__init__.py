@@ -7,9 +7,18 @@
 
 from __future__ import annotations
 
+from tcpgame.players.capped_packet_builder import CappedPacketBuilder
 from tcpgame.players.error_detector import ErrorDetector
 from tcpgame.players.machine_player import MachinePlayer
 from tcpgame.players.packet_builder import PacketBuilder
+from tcpgame.players.packet_source import PacketSource
 from tcpgame.players.trap_setter import TrapSetter
 
-__all__ = ["ErrorDetector", "MachinePlayer", "PacketBuilder", "TrapSetter"]
+__all__ = [
+    "CappedPacketBuilder",
+    "ErrorDetector",
+    "MachinePlayer",
+    "PacketBuilder",
+    "PacketSource",
+    "TrapSetter",
+]

@@ -13,7 +13,7 @@ from typing import final
 
 from tcpgame.game import ErrorDeclared, GameEvent, PacketSent, PublicState
 from tcpgame.players.error_detector import ErrorDetector
-from tcpgame.players.packet_builder import PacketBuilder
+from tcpgame.players.packet_source import PacketSource
 from tcpgame.players.trap_setter import TrapSetter
 from tcpgame.ports import Player
 from tcpgame.protocol import ConnectionAnalyzer, PacketValidator, Side
@@ -30,15 +30,15 @@ class MachinePlayer(Player):
         analyzer: ConnectionAnalyzer,
         validator: PacketValidator,
         generator: random.Random,
+        builder: PacketSource,
         sets_traps: bool = True,
-        pretends: bool = True,
     ) -> None:
-        """Keeps the protocol checks, the random source and the two switches."""
+        """Keeps the protocol checks, the random source, the packet source and the trap switch."""
         self._analyzer = analyzer
         self._random = generator
         self._sets_traps = sets_traps
         self._detector = ErrorDetector(validator)
-        self._builder = PacketBuilder(generator, pretends)
+        self._builder = builder
         self._trap_setter = TrapSetter(generator)
 
     def request_move(
@@ -55,6 +55,8 @@ class MachinePlayer(Player):
             return
         constraints = self._analyzer.constraints(state.history, side)
         packet = self._builder.build(constraints)
+        if packet is None:
+            return
         if self._sets_traps and self._random.random() < K_TRAP_PROBABILITY:
             packet = self._trap_setter.spoil(packet, constraints)
         submit(PacketSent(side, packet))
